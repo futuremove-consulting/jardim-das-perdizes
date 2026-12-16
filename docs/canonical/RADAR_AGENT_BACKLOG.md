@@ -71,7 +71,7 @@ E1 deve preceder o tráfego real. E2 e E3 podem avançar em paralelo após o con
 ### Delegação ao Instinct — estado do board
 - Board Vercel: `General`, canal `general`.
 - A lista de atores verificados contém somente o usuário humano `futuremove-consulting`; não há perfil/actor Instinct disponível para atribuição direta.
-- Foram criadas tarefas Vercel Board para os épicos E1–E6, todas com labels `project=jardim-das-perdizes`, `component=radar`, `executor=instinct`:
+- Foram criadas tarefas Vercel Board para os épicos E1–E7, todas com labels `project=jardim-das-perdizes`, `component=radar`, `executor=instinct`:
   - E1: `msg_de5320f9-ff59-4c06-8281-926c8fc376ce_1` — ready
   - E2: `msg_861d0f44-3ca6-467d-9db7-d670dfea4d3f_1` — ready
   - E3: `msg_8e375bbe-cfaa-4c1b-b7d5-ef16b53c6085_1` — ready
