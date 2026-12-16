@@ -18,7 +18,7 @@ Todos os condomínios cadastrados no projeto, todas as metragens, tipologias e c
 
 1. **Portais e imobiliárias públicos:** fontes complementares permitidas e auditáveis. Registrar URL individual, fonte, data/hora e atributos comprovados; respeitar termos, robots, controles de acesso e LGPD.
 2. **Inventário próprio:** somente quando fornecido e validado, claramente identificado como carteira própria.
-3. **Supabase:** persistência operacional central pretendida para anúncios, observações, execuções e snapshots. A integração ainda precisa ser conectada e validada.
+3. **Supabase:** persistência operacional central pretendida para anúncios, observações, execuções e snapshots. O schema e persistência base foram implementados e validados; a coleta real, deploy/secrets, motor analítico e publicação ainda estão pendentes.
 4. **GitHub:** código, documentação, migrations, metodologia, snapshots e relatórios versionados; não é banco transacional.
 5. **VISTA/Loft CRM:** integração futura, não considerar ativa sem conexão e autenticação testadas.
 6. **EEMOVEL:** CRM; não é fonte de preço de mercado sem evidência verificável.
@@ -74,4 +74,4 @@ O contrato completo está em [docs/canonical/DATA_MODEL.md](../docs/canonical/DA
 
 ## Estado operacional
 
-Em 16/12/2026, o schema Supabase do Radar foi aplicado e auditado no projeto existente; cliente server-side e endpoint autenticado foram adicionados na branch `feat/radar-supabase-integration`. O teste SQL rollback-only de venda/locação passou. A primeira coleta real, CI final, configuração dos secrets no ambiente de produção e publicação de relatórios ainda aguardam validação. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md) e [RADAR_SUPABASE_INTEGRATION.md](../docs/canonical/RADAR_SUPABASE_INTEGRATION.md).
+Em 16/12/2026, PR #1 foi merged em main. Schema Supabase aplicado/auditado; sete tabelas com RLS, nove condomínios e smoke test SQL rollback-only aprovados. Persistência REST server-side e endpoint autenticado existem. Ainda pendem adaptadores, normalização, deduplicação, cálculo, deploy/secrets, publisher GitHub e primeira coleta real. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md) e [RADAR_SUPABASE_INTEGRATION.md](../docs/canonical/RADAR_SUPABASE_INTEGRATION.md).
