@@ -37,3 +37,17 @@ Conectar automação semanal, configurar deploy, publicar artefatos e comprovar 
 ## Sequência
 
 E1 deve preceder o tráfego real. E2 e E3 podem avançar em paralelo após o contrato de dados. E4 depende de E2/E3. E5 integra e valida todos os componentes. Os épicos e tarefas executáveis estão registrados como issues GitHub com prefixos [EPIC] e [TASK].
+
+
+### E6 — Configuração segura de produção e smoke tests operacionais
+Concluir configuração de runtime, acesso protegido, validação da rota e operação segura em produção.
+- Epic: [#19](https://github.com/futuremove-consulting/jardim-das-perdizes/issues/19)
+- Task: [#20 Provisionar RADAR_INGEST_TOKEN e SUPABASE_SERVICE_ROLE_KEY](https://github.com/futuremove-consulting/jardim-das-perdizes/issues/20)
+- Dependências: #16 e #17, coordenadas com o término de E1–E4.
+
+### Auditoria 16/12/2026
+- Vercel project `jardim-das-perdizes` identificado; deployment production anterior READY.
+- PR #18 mergeado; CI verde; novo deploy pós-merge disparado, ainda BUILDING na última leitura.
+- `SUPABASE_URL` configurada em Production.
+- `RADAR_INGEST_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` ausentes; inserir por secret manager seguro, sem revelar valores.
+- Não executar ingestão real antes de E1–E4 e smoke tests autorizados.
