@@ -54,3 +54,20 @@ Four intents, each with a dedicated hub — keep the mapping in
 - Commit per task with conventional messages: `type(phase-plan): summary`
   (e.g. `feat(01-01): ...`, `test(01-01): ...`, `docs(01-01): ...`).
 - Stage files individually; never `git add .`.
+
+
+## Radar Imobiliário — instruções específicas para agentes
+
+Antes de qualquer trabalho no Radar, leia `docs/canonical/README.md`, `docs/canonical/RADAR_MASTER_SPEC.md`, `docs/canonical/RADAR_AGENT_BACKLOG.md` e os documentos canônicos relacionados.
+
+- O repositório e o projeto Supabase existentes são obrigatórios; não criar outro projeto, banco ou repo.
+- Executar as issues abertas #2–#17 na sequência/dependências descritas; criar branch e PR por tarefa.
+- Atualizar documentação canônica no mesmo PR de cada mudança.
+- O schema atual já foi aplicado; nunca reexecutar migrations aplicadas nem editar migrations históricas. Criar migrations aditivas.
+- Supabase é persistência operacional; GitHub guarda código e artefatos exportados.
+- Captei está adiada: não chamar API, integrar, testar ou pedir credenciais.
+- VISTA só após credenciais/conexão efetivamente disponíveis; EEMOVEL não é fonte de preço sem evidência.
+- Não contornar CAPTCHA, paywall, login, robots, bloqueios ou termos de uso.
+- Não gravar fixtures sintéticas em produção; venda e locação sempre segregadas.
+- Não marcar execução succeeded antes de persistência, read-after-write, reconciliação e publicação exigida.
+- Registrar evidências, run_id, CI e commit SHA; não incluir secrets ou PII em issues/PRs/logs.
