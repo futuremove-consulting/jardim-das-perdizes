@@ -34,3 +34,19 @@ Cada rodada cria observações históricas imutáveis e identificadas por execu�
 **Status:** aprovado.
 
 Segredos apenas server-side; PII minimizada e restrita; RLS em tabelas expostas; não publicar dados pessoais de anunciantes ou leads.
+
+
+## ADR-008 — REST/PostgREST server-side
+**Status:** implementado.
+
+O Radar usa `fetch` server-side contra PostgREST, sem SDK `@supabase/supabase-js`. Reavaliar apenas com justificativa técnica e testes.
+
+## ADR-009 — GitHub não substitui persistência
+**Status:** aprovado.
+
+Supabase é a base operacional. GitHub guarda código, migrations, documentação e relatórios exportados; relatórios devem derivar de registros lidos do banco.
+
+## ADR-010 — Sucesso somente após reconciliação e publicação
+**Status:** aprovado; implementação pendente.
+
+A execução só termina succeeded após persistência, read-after-write reconciliado e publicação. O código atual fecha succeeded cedo demais; corrigir antes de tráfego real.
