@@ -10,6 +10,7 @@
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Arquitetura lógica, componentes, integrações e fluxos |
 | [DATA_MODEL.md](./DATA_MODEL.md) | Modelo conceitual, entidades, campos, integridade e governança |
 | [MARKET_RADAR.md](./MARKET_RADAR.md) | Especificação funcional dos radares de venda e locação |
+| [MARKET_PRICES_V2.md](./MARKET_PRICES_V2.md) | Market and Prices page design, aggregate data contract and fixture acceptance |
 | [OPERATIONS.md](./OPERATIONS.md) | Ambientes, configuração, segurança, rotina, observabilidade e QA |
 | [STATUS_AND_ROADMAP.md](./STATUS_AND_ROADMAP.md) | Estado comprovado, pendências, critérios de aceite e roadmap |
 | [DECISIONS.md](./DECISIONS.md) | Decisões arquiteturais e premissas registradas |
