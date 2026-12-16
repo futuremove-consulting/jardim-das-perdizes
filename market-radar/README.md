@@ -1,36 +1,67 @@
-# Radares de mercado — Jardim das Perdizes
+# Radar Imobiliário — Jardim das Perdizes
 
-Dois radares independentes, com coleta semanal e histórico versionado:
+## Arquitetura
 
-- **Venda:** `market-radar/vendas/`
-- **Locação:** `market-radar/locacao/`
+O projeto opera como **uma única orquestração semanal**, com **dois módulos analíticos independentes**:
+- **Venda**: preços pedidos, oferta, R$/m² e histórico de venda.
+- **Locação**: aluguel, encargos, custo mensal total, R$/m² e histórico de locação.
 
-## Escopo imobiliário
-Todos os 9 condomínios do diretório atual do projeto, sem restringir metragem, planta ou configuração; imóveis novos e usados:
-1. Reserva Manacá
-2. Bosque Jequitibá
-3. Bosque Araucária
-4. Recanto Jacarandá
-5. Reserva Figueiras
-6. Sequoia
-7. Bosque Cerejeiras
-8. Reserva Flamboyant
-9. Recanto Oliveiras
+A coleta, normalização, identificação de condomínio, deduplicação e ingestão são compartilhadas sempre que tecnicamente possível. Análises, amostras, rankings, snapshots e séries históricas permanecem separados por operação. A síntese consolidada compara os mercados sem misturar denominadores.
 
-A lista é a referência atual do site (`src/data/condominiums.ts`) e deve ser revisitada se o cadastro canônico for atualizado. Anúncios de imóveis fora desses condomínios não entram nos indicadores específicos do bairro, mas podem ficar em uma fila separada de correspondência incerta.
+## Escopo
 
-## Fontes e arquitetura
-- **Captei:** principal fonte estruturada de anúncios de terceiros, com histórico ativo/inativo. Requer `CAPTEI_TOKEN` e `CAPTEI_USER_KEY`, server-side.
-- **VISTA/Loft CRM:** inventário próprio e preço de carteira, sem confundir com mercado externo. Requer `VISTA_API_KEY` e tenant/base válidos.
-- **Supabase:** destino canônico planejado para dados normalizados e observações históricas.
-- **Portais públicos:** fontes complementares para auditoria de cobertura e coleta manual/automatizada permitida.
-- **EEMOVEL:** CRM, não fonte de preço de mercado por si só.
+Todos os condomínios cadastrados no projeto, todas as metragens, tipologias e configurações, imóveis novos e usados; venda e locação residencial. O cadastro canônico segue `src/data/condominiums.ts` e `docs/apto-condominium-reference.md`.
 
-## Estado das integrações
-A documentação técnica das APIs existe no repositório. A criação dos radares não comprova que as credenciais Captei, VISTA ou Supabase estejam configuradas. Enquanto não houver teste autenticado bem-sucedido, os relatórios devem declarar a limitação e usar fontes públicas verificáveis como fallback. Não registrar tokens ou chaves em GitHub, prompts ou relatórios.
+## Fontes e responsabilidades
 
-## Operação
-Coleta semanal separada: venda às segundas-feiras e locação às terças-feiras, com horário-alvo flexível pela manhã (America/Sao_Paulo). Cada radar mantém sua própria base CSV, relatório atual e snapshots. Os dois usam os mesmos critérios de deduplicação, cobertura, qualidade de evidência e rastreabilidade.
+1. **Captei**: anúncios de terceiros e, conforme disponibilidade da API, anúncios ativos/inativos e histórico.
+2. **VISTA/Loft CRM**: inventário próprio e preços da carteira, identificados separadamente do mercado aberto.
+3. **Portais e imobiliárias**: fontes públicas complementares e auditáveis.
+4. **Supabase**: destino operacional recomendado para dados normalizados, observações, deduplicação e histórico.
+5. **GitHub**: código, documentação, metodologia, snapshots e relatórios versionados; não deve ser o banco transacional definitivo.
+6. **EEMOVEL**: CRM; não é fonte de preço de mercado sem evidência verificável.
 
-## Interpretação
-Preço anunciado é preço pedido, não preço de fechamento. Na locação, aluguel, condomínio e IPTU são campos distintos. R$/m² só deve ser comparado entre unidades com atributos e faixas de área razoavelmente homogêneos. Toda estatística informa data de corte, amostra e cobertura.
+Credenciais e tokens nunca devem ser commitados. Não afirmar acesso ou sincronização sem teste bem-sucedido.
+
+## Processo semanal
+
+1. Executar uma única orquestração.
+2. Coletar venda e locação em uma passagem coordenada; reaproveitar conexões e metadados.
+3. Normalizar anúncios e atribuir `operation_type=sale|rent`.
+4. Identificar condomínio com evidência; itens incertos ficam em fila de revisão.
+5. Deduplicar por fonte/ID e sinais cruzados, sem fundir casos ambíguos automaticamente.
+6. Persistir observações cumulativas e alterações; ausência em uma coleta significa “não localizado”, não imóvel vendido/alugado.
+7. Calcular indicadores independentes de venda e locação, sempre com amostra e cobertura.
+8. Atualizar dois relatórios e produzir síntese consolidada.
+9. Criar snapshots datados e registrar limitações/erros.
+
+## Modelo lógico de dados
+
+| Entidade | Finalidade |
+|---|---|
+| `condominiums` | Cadastro canônico dos condomínios |
+| `listings` | Anúncio canônico, incluindo `operation_type` |
+| `listing_observations` | Observação por anúncio e data de coleta |
+| `listing_sources` | Fonte, IDs externos, URLs e evidências |
+| `market_snapshots` | Indicadores agregados por data/operação/segmento |
+| `review_queue` | Anúncios sem identificação confiável ou com conflito |
+
+Segmentar por condomínio, torre quando comprovada, condição (novo/usado/não identificado), tipologia, dormitórios, suítes, vagas e faixas de área útil. Manter preço pedido, preço de carteira e preço fechado em categorias distintas.
+
+## Persistência e diretórios
+
+- `vendas/`: CSV de contingência, ranking e histórico exclusivo de venda.
+- `locacao/`: CSV de contingência, ranking e histórico exclusivo de locação.
+- `historico/`: snapshots da síntese integrada.
+- Supabase, quando configurado, é a base operacional central; CSVs no GitHub são fallback versionado/exportação, não substituto de banco.
+
+## Regras de qualidade
+
+- Informar n, cobertura por condomínio/fonte e data de corte.
+- Nunca misturar venda e locação em estatísticas.
+- Não confundir anúncio com transação fechada.
+- Locação: discriminar aluguel, condomínio e IPTU; custo total somente quando os componentes estiverem disponíveis.
+- Não inferir condomínio apenas pelo bairro.
+- Não preencher dados ausentes por estimativa.
+- Não apresentar estatística de amostra insuficiente sem ressalva.
+- Cumprir termos das fontes e LGPD.
