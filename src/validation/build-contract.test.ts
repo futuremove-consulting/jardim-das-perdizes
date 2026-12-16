@@ -34,4 +34,16 @@ describe("offline validation build contract", () => {
     expect(packer).toContain("X-Robots-Tag");
     expect(packer).toContain('"functions": 0');
   });
+
+  it("defines a release-ref-only independent check with no deployment or write permissions", () => {
+    const workflow = source(".github/workflows/validation-release.yml");
+    expect(workflow).toContain("release/jdp-validation-20261216");
+    expect(workflow).toContain("contents: read");
+    expect(workflow).toContain("pnpm install --frozen-lockfile");
+    expect(workflow).toContain("pnpm test");
+    expect(workflow).toContain("pnpm lint");
+    expect(workflow).toContain("VALIDATION_ONLY: '1'");
+    expect(workflow).toContain("scripts/package-validation.py");
+    expect(workflow).not.toMatch(/pull_request_target|contents: write|vercel deploy|secrets\./);
+  });
 });
