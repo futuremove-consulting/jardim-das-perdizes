@@ -204,3 +204,23 @@ Implementado e comprovado: schema Supabase, RLS, migrations, nove condomínios, 
 Pendente: adaptadores públicos, parsing/normalização, deduplicação, cálculo de métricas, integração operacional da automação, endurecimento da API e persistência, secrets/deploy, publisher GitHub, E2E real e primeira rodada real.
 
 Ver [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md) e as issues abertas vinculadas aos épicos.
+
+
+## 16. Primeira consulta pública exploratória — 16/12/2026
+
+Foi executada uma consulta manual de preflight a páginas públicas e seus dados foram persistidos no Supabase para testar proveniência, separação de operação, vínculo conservador de condomínio e read-after-write.
+
+- Run: `e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`.
+- Status: `partial`, metodologia `public-web-preflight-v1`.
+- Amostra: 4 anúncios de venda (ITBI SP), 5 anúncios de locação (ZAP Imóveis).
+- Persistência conferida: 9 listings, 9 listing_sources, 9 listing_observations; 4 itens de revisão; nenhum snapshot.
+- Medianas observadas: venda R$ 2.050.000 (n=4); aluguel R$ 9.000/mês (n=5). Não representam o mercado total.
+- Condomínio só foi associado nos anúncios com identificação explícita. Não atribuir condomínio por endereço, rua, metragem ou semelhança.
+- Área reportada pela fonte foi preservada em `raw_attributes.reported_area_m2`; `usable_area_m2` e `total_area_m2` ficaram NULL, pois o tipo de área não estava comprovado.
+- Não foi calculado R$/m² nem criado snapshot oficial.
+- Relatório e URLs de origem: [market-radar/preflight/2026-12-16.md](../../market-radar/preflight/2026-12-16.md).
+
+### Produção
+O deployment Vercel `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` está READY. `SUPABASE_URL` e `RADAR_INGEST_TOKEN` estão em Production; o token foi armazenado como sensitive. `SUPABASE_SERVICE_ROLE_KEY` continua ausente. O endpoint não foi validado via HTTP autenticado; a primeira consulta foi persistida pelo conector Supabase e permanece partial.
+
+A operação completa depende de E1–E5/E6: endurecimento da API/persistência, adaptadores autorizados, parser, deduplicação, métricas, publisher e smoke/E2E.
