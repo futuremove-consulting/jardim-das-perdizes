@@ -75,3 +75,15 @@ O contrato completo está em [docs/canonical/DATA_MODEL.md](../docs/canonical/DA
 ## Estado operacional
 
 Em 16/12/2026, PR #1 foi merged em main. Schema Supabase aplicado/auditado; sete tabelas com RLS, nove condomínios e smoke test SQL rollback-only aprovados. Persistência REST server-side e endpoint autenticado existem. Ainda pendem adaptadores, normalização, deduplicação, cálculo, deploy/secrets, publisher GitHub e primeira coleta real. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md) e [RADAR_SUPABASE_INTEGRATION.md](../docs/canonical/RADAR_SUPABASE_INTEGRATION.md).
+
+
+## Primeira consulta exploratória — 16/12/2026
+
+Foi persistida no Supabase uma amostra pública manual, não uma rotina automática completa:
+- 4 anúncios de venda (ITBI SP) e 5 de locação (ZAP Imóveis).
+- Run `e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`, status `partial`.
+- 9 listings, 9 fontes, 9 observações; 4 itens aguardando revisão de condomínio.
+- Medianas da amostra: R$ 2,05 mi em venda (n=4) e R$ 9 mil/mês em locação (n=5).
+- Nenhum snapshot ou ranking oficial foi publicado; área útil/total não comprovada e motor analítico/publisher pendentes.
+
+Consulte [relatório de preflight](./preflight/2026-12-16.md). A coleta automatizada e a cobertura integral continuam pendentes; não interpretar esta amostra como retrato completo do mercado.
