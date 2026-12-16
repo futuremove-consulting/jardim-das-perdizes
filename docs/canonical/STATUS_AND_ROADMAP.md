@@ -1,6 +1,6 @@
 # Estado, lacunas e roadmap
 
-> Auditoria documental baseada no repositório e nas configurações disponíveis em 16/12/2026. Não representa execução local de build/testes nem acesso autenticado ao Supabase.
+> Auditoria documental baseada no repositório e nas configurações disponíveis em 16/12/2026. Atualizado após merge do PR #1 e auditoria autenticada do Supabase em 16/12/2026; não equivale a validação do pipeline com anúncios reais.
 
 ## 1. Estado comprovado
 
@@ -14,11 +14,11 @@
 | Estrutura Radar Venda | Presente | README, CSV vazio e ranking |
 | Estrutura Radar Locação | Presente | README, CSV vazio e ranking |
 | Automação única semanal | Ativa na configuração do ChatGPT | Rotina integrada; ainda sem execução validada |
-| Supabase Radar | Não comprovado | Sem conexão/credenciais/ferramentas ativas nesta sessão |
+| Supabase Radar | Schema/persistência base comprovados | Projeto ACTIVE_HEALTHY; 7 tabelas RLS, 2 migrations, 9 condomínios; coleta real pendente |
 | Supabase Leads | Documentado, não comprovado | README lista variáveis; SDK não aparece no package.json consultado |
-| Migrations do Radar | Não localizadas nesta auditoria | Não afirmar schema aplicado |
+| Migrations do Radar | Aplicadas e versionadas | `20261216170000_market_radar_schema.sql`, `20261216192000_radar_security_indexes.sql` |
 | Coleta real semanal | Não executada/validada | Não há snapshots de dados reais |
-| Testes unitários/integrados | Não executados nesta auditoria | Scripts declarados, resultado não verificado |
+| Testes | Vitest/CI no PR #1; smoke SQL rollback-only aprovado | E2E com coleta real e deploy ainda pendentes |
 | Deploy Vercel | Documentado | Estado atual não validado |
 
 ## 2. Bloqueio imediato — Supabase
@@ -119,3 +119,23 @@ Teste SQL rollback-only executado com sucesso: gravação e leitura de registros
 O repositório contém cliente server-side de persistência, endpoint autenticado `POST /api/radar/runs`, testes Vitest e workflow CI. O workflow está em execução na branch `feat/radar-supabase-integration`; build/testes ainda dependem do resultado do GitHub Actions.
 
 **Ainda não concluído:** primeira execução com anúncios reais, configuração de `RADAR_INGEST_TOKEN` e variáveis Supabase no ambiente de produção, deploy do endpoint e publicação dos relatórios derivados de dados persistidos. Até essas etapas passarem, o fluxo fim a fim permanece **não validado**.
+
+
+## 7. Atualização após merge e auditoria — 16/12/2026
+
+PR #1 está merged em main (merge commit `f9a7d562b263aa887ea0f4176bd60ba1a43649c7`). Supabase projeto `jardim-das-perdizes` (`ynvsuqudefjgnydcpgdy`) ACTIVE_HEALTHY; duas migrations aplicadas; sete tabelas RLS; nove condomínios; smoke SQL rollback-only passou. Cliente REST server-side e endpoint autenticado estão no repositório.
+
+O CI reportou sucesso para `pnpm test`, `pnpm lint`, `pnpm build` na branch de feature. Isso não prova deploy em produção.
+
+### Lacunas confirmadas por inspeção de código
+- Não há adaptadores/coletor de portais no Radar.
+- Não há normalizador/parser nem deduplicador executável.
+- Não há motor de cálculo de métricas/snapshots; API recebe snapshots prontos.
+- Não há publisher que gere CSV, rankings e histórico a partir de dados relidos do Supabase.
+- `persistRadarRun` marca succeeded antes de read-after-write; corrigir antes de produção.
+- Payload sem validação runtime; sem transação de lote; reconciliação limitada.
+- Secrets Vercel e deploy da rota não foram verificados.
+- Automação semanal ainda não tem conexão operacional comprovada com endpoint e publisher.
+- Primeira coleta real não executada.
+
+Status do produto: **infraestrutura de persistência implementada; operação fim a fim pendente**. O plano detalhado está em [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
