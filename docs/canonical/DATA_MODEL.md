@@ -150,3 +150,20 @@ Campos mínimos a definir na especificação de leads: origem, intenção, dados
 ## 7. Migrações
 
 Cada mudança de schema deve ser versionada em `supabase/migrations/YYYYMMDDHHMMSS_descricao.sql`, revisada e aplicada primeiro em ambiente de desenvolvimento. A documentação e a migration devem ser atualizadas no mesmo PR/commit. Estado de aplicação precisa ser confirmado no projeto Supabase; arquivo SQL no GitHub não significa migration aplicada.
+
+
+## 7. Schema físico aplicado — 16/12/2026
+
+Projeto Supabase `jardim-das-perdizes`, ID `ynvsuqudefjgnydcpgdy`. Migrations:
+- `supabase/migrations/20261216170000_market_radar_schema.sql`
+- `supabase/migrations/20261216192000_radar_security_indexes.sql`
+
+Tabelas reais: `condominiums`, `radar_runs`, `listings`, `listing_sources`, `listing_observations`, `market_snapshots`, `review_queue`. RLS nas sete; service_role é o papel operacional; anon/authenticated sem leitura. Nove slugs foram semeados.
+
+Detalhes físicos que prevalecem sobre qualquer modelo lógico anterior:
+- UNIQUE `(source_name, source_listing_id)` em listing_sources.
+- UNIQUE `(listing_id, run_id)` em listing_observations e trigger que bloqueia UPDATE/DELETE.
+- CHECK de segregação de preço em listings e CHECK de métricas por operação em market_snapshots.
+- A tabela listing_observations ainda não tem CHECK equivalente de segregação de preço.
+- review_queue é uma fila simples; não inventar tabela sources, listing_history ou radar_reports.
+- Inspecionar os arquivos SQL antes de propor mudanças; schema futuro por migration aditiva.
