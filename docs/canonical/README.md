@@ -30,9 +30,19 @@ Quando código e especificação divergirem, registrar a divergência em STATUS_
 - Os dois módulos do Radar Imobiliário têm estrutura documental e CSVs vazios com cabeçalhos.
 - A automação do ChatGPT foi consolidada em uma rotina semanal integrada, mantendo relatórios de venda e locação separados.
 - Captei está deliberadamente fora desta etapa.
-- Não foi possível comprovar conexão, schema aplicado, leitura/gravação ou sincronização com Supabase nesta auditoria. O README principal descreve variáveis Supabase para leads, mas o `package.json` consultado não declara `@supabase/supabase-js`; isso precisa ser reconciliado.
-- Portanto, Supabase e fluxo fim a fim permanecem **não validados**. Não tratar CSVs ou commits GitHub como banco de dados transacional.
+- A integração Radar/Supabase foi mergeada em `main` pelo PR #1 (merge commit `f9a7d562b263aa887ea0f4176bd60ba1a43649c7`).
+- O projeto `jardim-das-perdizes` (`ynvsuqudefjgnydcpgdy`) foi auditado ACTIVE_HEALTHY; duas migrations aplicadas; sete tabelas com RLS; nove condomínios carregados; smoke test SQL rollback-only aprovado.
+- A integração usa REST/PostgREST por `fetch` server-side; não usa `@supabase/supabase-js`.
+- Schema e persistência base estão implementados. Deploy/secrets de produção, coleta real, motor de métricas e publicação de relatórios ainda não foram comprovados.
+- O Radar completo ponta a ponta permanece **não validado**. GitHub/CSV não substituem o banco transacional.
 
 ## Regra de atualização
 
 Toda mudança de escopo, arquitetura, modelo de dados, integração ou processo deve atualizar o documento canônico correspondente no mesmo conjunto de alterações do código/migração. Manter este índice e STATUS_AND_ROADMAP.md atualizados. Nunca registrar segredos, PII desnecessária ou credenciais em documentação.
+
+
+## Especificação técnica do Radar
+- [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md): arquitetura, fluxo, contratos, entidades, indicadores, segurança, operação e estado implementado.
+- [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md): épicos, sequência e instruções para Instinct.
+
+Código e migrations são a fonte do comportamento efetivamente implantado; a especificação separa explicitamente implementação de arquitetura-alvo. Atualizar documentação no mesmo PR de cada mudança.
