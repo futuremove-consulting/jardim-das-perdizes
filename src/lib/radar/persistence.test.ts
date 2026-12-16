@@ -51,10 +51,10 @@ describe("Radar Supabase persistence", () => {
     const result = await persistRadarRun(input);
     expect(result).toMatchObject({ runId: input.id, status: "succeeded", recordsPersisted: 1, observationsPersisted: 1, snapshotsPersisted: 1 });
     expect(mockFetch).toHaveBeenCalledTimes(7);
-    expect(String(mockFetch.mock.calls[2][0])).toContain("listing_sources");
-    expect(String(mockFetch.mock.calls[3][0])).toContain("listing_observations");
-    expect(String(mockFetch.mock.calls[4][0])).toContain("market_snapshots");
-    expect(String(mockFetch.mock.calls[5][0])).toContain("radar_runs?id=eq.");
+    expect(String(mockFetch.mock.calls[3][0])).toContain("listing_sources");
+    expect(String(mockFetch.mock.calls[4][0])).toContain("listing_observations");
+    expect(String(mockFetch.mock.calls[5][0])).toContain("market_snapshots");
+    expect(String(mockFetch.mock.calls[6][0])).toContain("radar_runs?id=eq.");
   });
 
   it("refuses to mix sale and rent prices before making network requests", async () => {
