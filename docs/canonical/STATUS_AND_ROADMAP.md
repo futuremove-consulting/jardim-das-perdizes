@@ -120,3 +120,34 @@ Status do produto: **infraestrutura de persistência implementada; operação fi
 - Permanecem abertas #7–#17; seguir dependências E1 → E2/E3 → E4 → E5.
 
 **Status:** deploy anterior disponível; novo deployment pós-PR em processamento; URL do Supabase configurada; dois secrets essenciais ausentes; Radar não está pronto para ingestão real.
+
+## 9. Nova auditoria e primeira consulta registrada — 16/12/2026
+
+### Produção e secrets
+- Vercel project `jardim-das-perdizes` (`prj_09d2p886HlZHE5Kd8OhfnNQrt64r`) segue com deployment Production `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` em estado READY, commit `da4bf8d009374a9ac9c2e87421c9c84826d2f1a2`.
+- `SUPABASE_URL` está configurada em Production.
+- `RADAR_INGEST_TOKEN` foi gerado com aleatoriedade criptográfica e armazenado como variável `sensitive` em Production. O valor não foi exibido nem registrado.
+- `SUPABASE_SERVICE_ROLE_KEY` continua ausente. A chave não é disponibilizada pelo conector Supabase usado nesta sessão.
+- Alterações de env exigem novo deployment para entrar no runtime; aguardar provisionamento de service_role antes de redeploy e smoke test.
+- O endpoint não foi validado via HTTP autenticado. Não desabilitar SSO globalmente.
+
+### Primeira consulta pública (não é ainda a rotina automática completa)
+- Automação semanal integrada existente localizada e executada manualmente nesta conversa; não foi criada uma rotina paralela. A rotina integrada está ativa às segundas-feiras de manhã (America/Sao_Paulo); a automação antiga de locação isolada permanece pausada.
+- Run Supabase: `e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`, status `partial`, metodologia `public-web-preflight-v1`.
+- Coleta exploratória em páginas públicas: 4 anúncios de venda do ITBI SP e 5 de locação do ZAP Imóveis.
+- 9 anúncios, 9 fontes, 9 observações persistidos e consultados novamente; 5 vínculos de condomínio por evidência explícita; 4 itens na `review_queue`.
+- Mediana de preço pedido da amostra de venda: R$ 2.050.000 (n=4). Mediana do aluguel pedido: R$ 9.000/mês (n=5). São estatísticas exclusivamente da amostra, não estimativas do mercado completo.
+- Não foram criados `market_snapshots`: semântica da área (útil/total) não foi comprovada, a amostra é pequena e o motor analítico ainda não foi implementado. Não publicar R$/m².
+- Detalhes e links de evidência em [preflight de 16/12/2026](../../market-radar/preflight/2026-12-16.md).
+
+### Estado de produto
+O Supabase já contém dados públicos reais da primeira consulta exploratória. Isso **não** equivale à rotina de coleta automatizada, cobertura completa, E2E do endpoint, cálculos oficiais ou publicação dos rankings. O run foi corretamente mantido como `partial`.
+
+### Bloqueios restantes
+1. Provisionar `SUPABASE_SERVICE_ROLE_KEY` como sensitive em Vercel Production, server-side.
+2. Redeployar após configuração final e testar endpoint com autenticação, payload inválido e persistência em ambiente adequado.
+3. Concluir issues #7–#15: validação runtime, ciclo do run, constraints, fontes/adaptadores, normalização, dedupe/review, métricas e publisher.
+4. Conectar/validar a rotina semanal única ao pipeline automatizado e publicar relatórios derivados do Supabase.
+5. Executar E2E controlado e primeira rodada automática completa; só então permitir `succeeded`.
+
+**Status vigente:** site em produção READY; consulta exploratória real persistida parcialmente; Radar automático fim a fim ainda não operacional.
