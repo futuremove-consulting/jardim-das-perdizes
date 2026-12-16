@@ -87,7 +87,7 @@ async function persistListing(item: RadarListingInput, runId: string): Promise<v
     body: JSON.stringify({
       listing_id: item.id,
       source_name: item.source.sourceName,
-      source_listing_id: item.source.sourceListingId ?? null,
+      source_listing_id: item.source.sourceListingId ?? `url:${item.source.url}`,
       canonical_url: item.source.url,
       first_seen_at: item.firstSeenAt ?? item.observedAt,
       last_seen_at: item.lastSeenAt ?? item.observedAt,
@@ -97,7 +97,7 @@ async function persistListing(item: RadarListingInput, runId: string): Promise<v
   });
   await supabaseRequest("listing_observations?on_conflict=listing_id,run_id", {
     method: "POST",
-    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    headers: { Prefer: "resolution=ignore-duplicates,return=minimal" },
     body: JSON.stringify({
       listing_id: item.id,
       run_id: runId,
@@ -163,6 +163,8 @@ export async function persistRadarRun(input: RadarRunInput): Promise<RadarRunRes
       records_seen: input.recordsSeen,
       records_normalized: input.recordsNormalized,
       records_persisted: 0,
+      finished_at: null,
+      error_summary: null,
     }),
   });
 

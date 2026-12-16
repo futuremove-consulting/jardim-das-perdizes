@@ -45,11 +45,12 @@ describe("Radar Supabase persistence", () => {
       .mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(new Response(null, { status: 204 }));
 
     const result = await persistRadarRun(input);
     expect(result).toMatchObject({ runId: input.id, status: "succeeded", recordsPersisted: 1, observationsPersisted: 1, snapshotsPersisted: 1 });
-    expect(mockFetch).toHaveBeenCalledTimes(6);
+    expect(mockFetch).toHaveBeenCalledTimes(7);
     expect(String(mockFetch.mock.calls[2][0])).toContain("listing_sources");
     expect(String(mockFetch.mock.calls[3][0])).toContain("listing_observations");
     expect(String(mockFetch.mock.calls[4][0])).toContain("market_snapshots");
