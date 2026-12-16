@@ -54,7 +54,8 @@ describe("condominium [slug] page", () => {
     render(element);
 
     expect(screen.getAllByText(/breve lançamento/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/não divulgado — breve lançamento/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^não divulgado$/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/incorporação em fase/i)).not.toBeInTheDocument();
     expect(screen.getByText(/tecnisa\.com\.br\/imoveis\/sequoia/i)).toBeInTheDocument();
     expect(screen.getByText("4 dormitórios — 148 m²")).toBeInTheDocument();
   });

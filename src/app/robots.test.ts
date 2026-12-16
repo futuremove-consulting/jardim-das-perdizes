@@ -21,12 +21,7 @@ describe("robots", () => {
     expect(anyAgent?.allow).toBe("/");
   });
 
-  it("points sitemap to siteUrl() + /sitemap.xml", () => {
-    process.env.NEXT_PUBLIC_SITE_URL = "https://example.com";
-    const result = robots();
-    const value = Array.isArray(result.sitemap)
-      ? result.sitemap
-      : [result.sitemap];
-    expect(value).toContain("https://example.com/sitemap.xml");
+  it("does not advertise a sitemap for this validation edition", () => {
+    expect(robots()).not.toHaveProperty("sitemap");
   });
 });

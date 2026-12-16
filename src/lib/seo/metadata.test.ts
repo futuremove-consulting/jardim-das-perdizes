@@ -63,10 +63,10 @@ describe("buildPageMetadata", () => {
       "https://example.com/condominios/reserva-manaca/"
     );
     expect(metadata.openGraph?.locale).toBe("pt_BR");
-    expect(Array.isArray(metadata.openGraph?.images)).toBe(true);
+    expect(metadata.openGraph?.images).toBeUndefined();
     // `Metadata["twitter"]` is a union whose base member (`TwitterMetadata`)
     // lacks `card`, so we assert via matcher instead of property access.
-    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
-    expect(metadata.robots).toEqual({ index: true, follow: true });
+    expect(metadata.twitter).toMatchObject({ card: "summary" });
+    expect(metadata.robots).toEqual({ index: false, follow: false });
   });
 });

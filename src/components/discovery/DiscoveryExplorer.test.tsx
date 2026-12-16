@@ -70,11 +70,9 @@ describe("DiscoveryExplorer", () => {
     expect(screen.getByText(/ver ficha do produto/i)).toBeInTheDocument();
   });
 
-  it("closes with the two-port conversion CTA when there are matches", () => {
+  it("offers no commercial conversion links after showing matches", () => {
     render(<DiscoveryExplorer />);
-    const ctas = screen
-      .getAllByRole("link", { name: /enviar meu recorte|especialista/i })
-      .filter((a) => a.getAttribute("href") === "/#conversao");
-    expect(ctas.length).toBe(2);
+    expect(screen.queryByRole("link", { name: /enviar meu recorte|especialista/i })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href*="#conversao"]')).toBeNull();
   });
 });

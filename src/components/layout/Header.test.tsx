@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import Header from "./Header";
 import { ThemeProvider } from "@/lib/theme/ThemeProvider";
 import { NAV_MAIN, NAV_SECONDARY } from "@/lib/routes";
@@ -10,9 +10,6 @@ const currentPath = vi.hoisted(() => ({ value: "/" }));
 vi.mock("next/navigation", () => ({
   usePathname: () => currentPath.value,
 }));
-
-// WhatsApp door (Header port 2) only renders when the number is configured.
-process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ||= "5511999783379";
 
 // Next's Link normalizes trailing slashes in the rendered href, so compare
 // paths against their canonical (trailing-slash-stripped, root "/") form.
@@ -67,20 +64,20 @@ describe("Header", () => {
     }
   });
 
-  it("renders the two real conversion doors: form anchor + WhatsApp", () => {
+  it("keeps navigation without exposing commercial contact", () => {
     renderHeader();
-    const sol = screen.getAllByRole("link", { name: /enviar solicitação/i });
-    expect(sol.length).toBeGreaterThan(0);
-    for (const link of sol) {
-      expect(link.getAttribute("href")).toBe("/#conversao");
-    }
-    const zapp = screen.getAllByRole("link", {
-      name: /falar agora com especialista/i,
-    });
-    expect(zapp.length).toBeGreaterThan(0);
-    for (const link of zapp) {
-      expect(link.getAttribute("href")).toMatch(/^https:\/\/wa\.me\//);
-    }
+    expect(screen.getAllByRole("link", { name: "Para Morar" }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("link", { name: /enviar solicitação|falar agora/i })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href*="wa.me"], a[href^="mailto:"], a[href^="tel:"]')).toBeNull();
+  });
+
+  it("closes the mobile disclosure after choosing an editorial link", () => {
+    const { container } = renderHeader();
+    const details = container.querySelector("details")!;
+    expect(within(details).getByText("Menu do site")).toBeInTheDocument();
+    details.open = true;
+    fireEvent.click(within(details).getByRole("link", { name: "Mercado" }));
+    expect(details.open).toBe(false);
   });
 
   it("renders the theme toggle in the header", () => {

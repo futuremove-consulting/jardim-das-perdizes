@@ -28,21 +28,19 @@ describe("Home identity page", () => {
     expect(container).toBeTruthy();
   });
 
-  it("embeds the LocalBusiness JSON-LD script from the schema builder", () => {
+  it("embeds the WebSite JSON-LD script from the schema builder", () => {
     const { container } = render(<Home />);
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script).not.toBeNull();
     const parsed = JSON.parse(script!.textContent as string);
     expect(parsed["@type"]).toBe(localBusinessSchema()["@type"]);
-    expect(parsed["@type"]).toBe("RealEstateAgent");
+    expect(parsed["@type"]).toBe("WebSite");
     expect(parsed.name).toBe(localBusinessSchema().name);
   });
 
-  it("renders the demo-mode banner in demo environment", () => {
-    const { container } = render(<Home />);
-    expect(
-      screen.getByText(/modo demonstração/i)
-    ).toBeInTheDocument();
-    expect(container).toBeTruthy();
+  it("has an editorial action and no commercial CTA or misleading demo message", () => {
+    render(<Home />);
+    expect(screen.getByRole("link", { name: "Explorar condomínios" })).toBeVisible();
+    expect(screen.queryByText(/modo demonstração|fale com um especialista/i)).not.toBeInTheDocument();
   });
 });

@@ -90,20 +90,18 @@ describe("crumb", () => {
 });
 
 describe("localBusinessSchema", () => {
-  it("is a JSON-serializable object with RealEstateAgent type", () => {
+  it("is a JSON-serializable object with WebSite type", () => {
     const schema = localBusinessSchema();
-    expect(schema["@type"]).toBe("RealEstateAgent");
+    expect(schema["@type"]).toBe("WebSite");
     // JSON-serializable guarantee: round-trips without throwing.
     expect(() => JSON.stringify(schema)).not.toThrow();
   });
 
-  it("uses the pt-BR broker name and a São Paulo address", () => {
+  it("uses the validation title without business contact or physical address", () => {
     const schema = localBusinessSchema();
     expect(schema.name).toContain("Jardim das Perdizes Broker");
-    expect(schema.address).toMatchObject({
-      addressLocality: "São Paulo",
-      addressCountry: "BR",
-    });
+    expect(schema.address).toBeUndefined();
+    expect(schema.contactPoint).toBeUndefined();
   });
 
   it("emits the canonical site URL", () => {
