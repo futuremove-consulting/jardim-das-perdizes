@@ -112,3 +112,31 @@ CRM/relacionamento. Não assumir que é fonte de dados de mercado nem que existe
 - Duplicidade ambígua: preservar anúncios separados e sinalizar revisão.
 - GitHub indisponível: manter estado no banco e reprocessar publicação depois, se a persistência estiver disponível.
 - Supabase indisponível: não apagar dados nem assumir sucesso com base em cache/CSV.
+
+
+## 8. Implementação Radar confirmada em 16/12/2026
+
+PR #1 mergeado em `main`, merge commit `f9a7d562b263aa887ea0f4176bd60ba1a43649c7`.
+
+```text
+Orquestração ChatGPT (coleta/normalização ainda não integrada ao deploy)
+  -> POST /api/radar/runs (Bearer RADAR_INGEST_TOKEN)
+  -> src/app/api/radar/runs/route.ts (Node)
+  -> src/lib/radar/persistence.ts (fetch REST/PostgREST)
+  -> Supabase: condominiums, radar_runs, listings, listing_sources,
+     listing_observations, market_snapshots, review_queue
+  -> verifyRadarRun (read-after-write)
+  -> publicação de relatórios GitHub (a implementar)
+```
+
+Arquivos implementados:
+- `src/lib/radar/types.ts`: contrato TypeScript.
+- `src/lib/radar/persistence.ts`: resolução de condomínio, upserts, observações idempotentes append-only, snapshots e leitura posterior.
+- `src/app/api/radar/runs/route.ts`: autenticação Bearer e endpoint.
+- `src/lib/radar/persistence.test.ts`, `src/app/api/radar/runs/route.test.ts`: testes Vitest.
+- `supabase/migrations/*`: duas migrations aplicadas.
+- `supabase/tests/radar_schema_smoke.sql`: smoke test rollback-only.
+
+A integração usa PostgREST via fetch, sem SDK supabase-js. Secrets server-only: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RADAR_INGEST_TOKEN.
+
+Limitações observadas no código atual: validação do payload apenas por type assertion (sem schema runtime); escrita sequencial sem transação de lote; `persistRadarRun` marca succeeded antes do read-after-write; verificação não reconcilia todos os listings/valores/relacionamentos; endpoint não coleta nem calcula métricas. Adaptadores, motor analítico, publisher GitHub e E2E real continuam pendentes. Ver RADAR_MASTER_SPEC.md.
