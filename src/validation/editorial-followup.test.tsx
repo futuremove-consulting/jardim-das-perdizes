@@ -36,3 +36,21 @@ describe("editorial validation follow-up", () => {
     expect(metadata.description).toMatch(/séries de preços e aluguéis em preparação/i);
   });
 });
+
+describe("commercial delivery label", () => {
+  it("never uses the residential 'Pronto para morar' badge on commercial sheets", async () => {
+    for (const [modality, slug] of commercial) {
+      const page = await CommercialPage({ params: Promise.resolve({ modality, slug }) });
+      const { container } = render(page);
+      expect(container.textContent).not.toContain("Pronto para morar");
+    }
+  });
+  it("shows source-sustained 'Pronto para uso' for TIME Office and 'Entregue' for TIME Corporate", async () => {
+    const office = await CommercialPage({ params: Promise.resolve({ modality: "comprar", slug: "time-office-salas" }) });
+    const { container: c1 } = render(office);
+    expect(c1.textContent).toContain("Pronto para uso");
+    const corporate = await CommercialPage({ params: Promise.resolve({ modality: "comprar", slug: "time-corporate-lajes" }) });
+    const { container: c2 } = render(corporate);
+    expect(c2.textContent).toContain("Entregue");
+  });
+});
