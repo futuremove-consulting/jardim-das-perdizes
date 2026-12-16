@@ -1,0 +1,116 @@
+# Operação, segurança e qualidade
+
+## 1. Ambientes
+
+Ambientes recomendados:
+- desenvolvimento: projeto Supabase separado ou branch isolada;
+- staging: validação integrada antes de produção;
+- produção: dados reais, acesso mínimo e backups habilitados.
+
+Não usar produção para testes destrutivos ou carga sintética sem identificação. Dados de teste devem ter prefixo/flag inequívoca e ser removidos por rotina controlada.
+
+## 2. Configuração
+
+O README raiz documenta:
+- `APP_MODE`;
+- `NEXT_PUBLIC_SITE_URL`;
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`;
+- `NEXT_PUBLIC_GA4_MEASUREMENT_ID`;
+- `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
+
+A documentação não prova que todas essas variáveis estejam consumidas pelo código atual. Antes do deploy, auditar referências no código e validar configuração por ambiente.
+
+Regras:
+- variáveis server-only não podem usar prefixo `NEXT_PUBLIC_`;
+- não commitar `.env.local`, tokens ou dumps com PII;
+- nunca imprimir segredos em logs ou mensagens de erro;
+- falha de configuração deve produzir erro explícito e observável.
+
+## 3. Segurança e LGPD
+
+- Minimização de dados: coletar apenas o necessário para a finalidade.
+- Leads e dados de contato têm acesso restrito, retenção e descarte definidos.
+- Não publicar nome, telefone, e-mail ou identificadores pessoais de anunciantes.
+- Não incluir PII em URL, analytics ou logs.
+- RLS habilitado em tabelas expostas.
+- Service role somente em processos server-side protegidos.
+- Segredos rotacionáveis e armazenados em secret manager do ambiente.
+- Backups e procedimento de restauração documentados e testados.
+
+## 4. Execução semanal
+
+A orquestração única executa:
+1. iniciar `radar_runs`;
+2. coletar fontes autorizadas (sem Captei nesta fase);
+3. normalizar e deduplicar;
+4. persistir anúncios e observações;
+5. ler de volta e conferir;
+6. gerar métricas separadas de venda/locação;
+7. publicar relatórios e snapshots no GitHub;
+8. fechar execução como succeeded, partial ou failed.
+
+O horário é flexível no período da manhã de segunda-feira, fuso `America/Sao_Paulo`. A automação deve evitar disparos concorrentes e usar idempotência por `run_id`.
+
+## 5. Monitoramento
+
+Registrar por execução:
+- run_id, início/fim, versão da metodologia;
+- fonte e status de acesso;
+- anúncios encontrados, normalizados, deduplicados e persistidos;
+- contagem de venda e locação;
+- anúncios sem condomínio confirmado;
+- falhas por fonte e por etapa;
+- duração;
+- confirmação de read-after-write;
+- commit SHA do relatório.
+
+Alertar quando:
+- nenhuma fonte acessível;
+- cobertura de condomínios cair abruptamente;
+- contagem zerar ou variar de modo atípico;
+- campos críticos ausentes;
+- banco indisponível;
+- leitura posterior não encontrar os dados gravados;
+- commit falhar.
+
+## 6. QA obrigatório
+
+Testes unitários:
+- parsing de preço/área;
+- normalização de operação;
+- identificação e classificação de condomínio;
+- deduplicação determinística;
+- detecção de alteração de preço;
+- cálculos de R$/m², custo mensal e yield;
+- filtros de amostra mínima.
+
+Testes de integração:
+- conexão Supabase;
+- insert/upsert;
+- constraints e foreign keys;
+- RLS/permissões;
+- leitura posterior;
+- idempotência;
+- rollback/recuperação;
+- geração de snapshot a partir dos registros persistidos.
+
+Testes ponta a ponta:
+- lote sintético explicitamente marcado como teste;
+- execução de venda e locação;
+- persistência e leitura;
+- geração dos dois relatórios;
+- conferência de totais e separação de operações;
+- limpeza segura dos dados sintéticos.
+
+## 7. Backup e recuperação
+
+Definir retenção e frequência de backup do projeto Supabase. Testar restauração em ambiente não produtivo. GitHub não substitui backup do banco.
+
+## 8. Critério de encerramento de incidente
+
+Uma falha só é encerrada após:
+- causa identificada;
+- correção registrada;
+- teste de regressão;
+- reexecução idempotente;
+- confirmação de dados e relatório.
