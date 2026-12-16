@@ -93,35 +93,33 @@ export default async function CommercialPropertyPage({ params }: PageProps) {
         {property.blurb}
       </p>
 
-      <dl className="mt-8 max-w-2xl rounded-2xl border border-line bg-paper-secondary p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <dt className="text-sm font-medium text-muted">Área</dt>
-            <dd className="mt-1 text-ink">
-              {property.areaMin}–{property.areaMax} m²
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm font-medium text-muted">Torre</dt>
-            <dd className="mt-1 text-ink">{property.tower}</dd>
-          </div>
-          {property.parking && (
-            <div>
-              <dt className="text-sm font-medium text-muted">Estacionamento</dt>
-              <dd className="mt-1 text-ink">{property.parking}</dd>
-            </div>
-          )}
-          <div>
-            <dt className="text-sm font-medium text-muted">Entrega</dt>
-            <dd className="mt-1 text-ink">{property.deliveryDate}</dd>
-          </div>
-          {property.address && (
-            <div className="sm:col-span-2">
-              <dt className="text-sm font-medium text-muted">Endereço</dt>
-              <dd className="mt-1 text-ink">{property.address}</dd>
-            </div>
-          )}
+      <dl className="mt-8 grid max-w-2xl gap-4 rounded-2xl border border-line bg-paper-secondary p-6 sm:grid-cols-2">
+        <div>
+          <dt className="text-sm font-medium text-muted">Área</dt>
+          <dd className="mt-1 text-ink">
+            {property.areaMin}–{property.areaMax} m²
+          </dd>
         </div>
+        <div>
+          <dt className="text-sm font-medium text-muted">Torre</dt>
+          <dd className="mt-1 text-ink">{property.tower}</dd>
+        </div>
+        {property.parking && (
+          <div>
+            <dt className="text-sm font-medium text-muted">Estacionamento</dt>
+            <dd className="mt-1 text-ink">{property.parking}</dd>
+          </div>
+        )}
+        <div>
+          <dt className="text-sm font-medium text-muted">Entrega</dt>
+          <dd className="mt-1 text-ink">{property.deliveryDate}</dd>
+        </div>
+        {property.address && (
+          <div className="sm:col-span-2">
+            <dt className="text-sm font-medium text-muted">Endereço</dt>
+            <dd className="mt-1 text-ink">{property.address}</dd>
+          </div>
+        )}
       </dl>
 
       <h2 className="mt-10 text-xl font-semibold">Diferenciais</h2>

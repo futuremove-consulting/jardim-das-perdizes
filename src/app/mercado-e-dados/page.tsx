@@ -13,7 +13,7 @@ import {
 export const metadata = buildPageMetadata({
   title: "Mercado do Jardim das Perdizes — Broker",
   description:
-    "O principal ativo de autoridade do bairro: preços pedidos, aluguéis observados, condomínio e IPTU, valorização e histórico de lançamentos — com fontes e metodologia.",
+    "Histórico de lançamentos do bairro, fontes e método. As séries de preços e aluguéis em preparação ainda não estão disponíveis.",
   path: "/mercado-e-dados/",
 });
 
@@ -123,10 +123,10 @@ export default function MercadoEDadosPage() {
       />
 
       <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-soft">
-        Este é o principal ativo de autoridade do site: dados agregados do
-        mercado do bairro — preços pedidos, aluguéis, custos, lançamentos —
-        publicados com período, amostra, fonte, método e limitações. Onde a
-        série ainda não existe, isso é dito com clareza.
+        Aqui você encontra um histórico de lançamentos e a explicação do que é
+        monitorado no bairro. As séries de preços e aluguéis ainda estão em preparação.
+        Quando houver dados consolidados, cada série trará período, amostra, fonte,
+        método e limitações.
       </p>
 
       <h2 className="mt-12 text-xl font-semibold">Indicadores monitorados</h2>

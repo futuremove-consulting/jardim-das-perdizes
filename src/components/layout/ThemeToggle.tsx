@@ -20,7 +20,7 @@ export default function ThemeToggle() {
       onClick={ctx.toggleTheme}
       aria-label={label}
       title={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
     >
       <span aria-hidden="true" className="block h-5 w-5">
         {isDark ? (
