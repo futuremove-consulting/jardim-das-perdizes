@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export interface PropertySpec {
@@ -37,8 +36,6 @@ export interface PropertyCardProps {
  * Reference: iApartamentos / ZN property listing cards.
  */
 export default function PropertyCard({
-  image,
-  imageAlt,
   title,
   badge,
   priceLabel = "Sob Consulta",
@@ -51,35 +48,14 @@ export default function PropertyCard({
     <article
       className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-shadow hover:shadow-md dark:border-line-dark ${className}`}
     >
-      <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
-        {image ? (
-          <Image
-            src={image}
-            alt={imageAlt ?? title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33.333vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand/5 to-brand-strong/10">
-            <span className="text-center text-sm font-medium text-ink-soft">
-              {title}
-            </span>
-          </div>
-        )}
-        {badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-contrast">
-            {badge}
-          </span>
-        )}
-      </div>
-
       <div className="flex flex-1 flex-col p-5">
+        {badge && (
+          <span className="mb-2 self-start rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">{badge}</span>
+        )}
         <h3 className="text-lg font-semibold text-ink">{title}</h3>
 
         {priceLabel && (
-          <p className="mt-1 text-sm font-medium text-accent">{priceLabel}</p>
+          <p className="mt-1 text-sm font-medium text-brand">{priceLabel}</p>
         )}
 
         {specs.length > 0 && (
@@ -96,7 +72,7 @@ export default function PropertyCard({
 
         <Link
           href={href}
-          className="mt-auto pt-4 text-sm font-semibold text-accent underline underline-offset-4 hover:text-accent-strong"
+          className="mt-auto pt-4 text-sm font-semibold text-brand underline underline-offset-4 hover:text-brand-strong"
         >
           {ctaLabel}
         </Link>

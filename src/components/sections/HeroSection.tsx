@@ -1,9 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BROKER } from "@/lib/config";
 
 interface HeroSectionProps {
-  /** Optional background image (defaults to the bairro hero). */
+  /** Optional background image. */
   imageSrc?: string;
   /** Optional image alt */
   imageAlt?: string;
@@ -24,33 +23,29 @@ interface HeroSectionProps {
  * Reference pattern: iApartamentos / ZN empreendimento pages.
  */
 export default function HeroSection({
-  imageSrc = "/assets/condominios/jardim-das-perdizes/sequoia/hero/fachada-vista-parque.webp",
+  imageSrc,
   imageAlt = "Sequoia Jardim das Perdizes — fachada e parque",
   headline = "Jardim das Perdizes\nGuia, dados e imóveis verificados",
   subhead = "Broker independente especializado no bairro. Conteúdo com fonte e data para morar, investing, vender ou alugar com informação certa.",
-  ctaHref = "/#conversao",
-  ctaLabel = "Fale com um especialista",
-  badges = [
-    `CRECI ${BROKER.creci}`,
-    "Conteúdo verificado com fonte",
-    "Atendimento local",
-  ],
+  ctaHref = "/condominios/",
+  ctaLabel = "Explorar condomínios",
+  badges = ["Conteúdo verificado com fonte"],
   className = "",
 }: HeroSectionProps) {
   return (
     <section
-      className={`relative flex items-center justify-center py-28 md:py-36 lg:py-44 ${className}`}
+      className={`relative flex items-center justify-center bg-[var(--hero-surface,#0f172a)] py-28 md:py-36 lg:py-44 ${className}`}
     >
       {/* Background image + scrim */}
-      <Image
+      {imageSrc && <Image
         src={imageSrc}
         alt={imageAlt}
         fill
         priority
         sizes="100vw"
         className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/20" />
+      />}
+      {imageSrc && <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/40 to-black/20" />}
 
       {/* Content stack */}
       <div className="relative z-10 container-page mx-auto px-4 text-center text-white">
@@ -68,7 +63,7 @@ export default function HeroSection({
         <div className="mt-8 flex flex-col items-center justify-center gap-4">
           <Link
             href={ctaHref}
-            className="inline-flex items-center justify-center rounded-full bg-accent px-8 py-3.5 text-base font-semibold text-accent-contrast shadow-lg hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground shadow-lg hover:opacity-90"
           >
             {ctaLabel}
           </Link>

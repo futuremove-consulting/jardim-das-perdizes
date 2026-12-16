@@ -1,0 +1,36 @@
+name: Editorial validation release
+on:
+  push:
+    branches:
+      - release/jdp-validation-20261216
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      VALIDATION_ONLY: '1'
+      NEXT_PUBLIC_SITE_URL: https://jardimdasperdizes.vercel.app
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify checkout and tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          corepack enable
+          test "$(pnpm --version)" = '11.1.3'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm lint
+      - run: pnpm build
+      - name: Check statically published scope without deploying or uploading
+        run: |
+          python3 scripts/package-validation.py > "$RUNNER_TEMP/validation-manifest.json"
+          sha256sum "$RUNNER_TEMP/validation-manifest.json"
+          git rev-parse HEAD HEAD^{tree}

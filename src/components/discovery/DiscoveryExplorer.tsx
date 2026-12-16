@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import {
   AREA_RANGES,
   filterCondominiums,
@@ -239,32 +238,6 @@ export default function DiscoveryExplorer() {
         </div>
       )}
 
-      {matches.length > 0 && (
-        <div className="mt-10 rounded-2xl border border-line bg-paper-secondary p-6">
-          <h3 className="text-lg font-semibold text-ink">
-            Receba oportunidades compatíveis
-          </h3>
-          <p className="mt-2 max-w-2xl text-sm text-ink-soft">
-            Envie seu recorte (estágio, área, plantas) e receba unidades,
-            condições e comparativos atualizados — com fonte e data, sem
-            estoque fictício.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link
-              href="/#conversao"
-              className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-contrast hover:opacity-90"
-            >
-              Enviar meu recorte
-            </Link>
-            <Link
-              href="/#conversao"
-              className="rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand"
-            >
-              Falar agora com especialista
-            </Link>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

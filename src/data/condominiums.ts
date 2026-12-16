@@ -170,7 +170,7 @@ export const CONDOMINIUMS: Condominium[] = [
   {
     slug: "sequoia",
     name: "Sequoia",
-    unitsNote: "Não divulgado — breve lançamento com registro de incorporação em fase",
+    unitsNote: "Não divulgado",
     areaMin: 121,
     areaMax: 175,
     deliveryStatus: "coming-soon",

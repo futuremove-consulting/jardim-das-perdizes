@@ -45,7 +45,7 @@ export default function CondominiumsHubPage() {
       </div>
 
       <div className="mt-12 max-w-2xl rounded-2xl border border-line p-6">
-        <h2 className="text-lg font-semibold">Próximo passo — duas portas</h2>
+        <h2 className="text-lg font-semibold">Explore por área e planta</h2>
         <p className="mt-2 text-ink-soft">
           Quer comparar perfis por área e plantas? Use o explorador do{" "}
           <Link
@@ -53,23 +53,8 @@ export default function CondominiumsHubPage() {
             className="underline hover:text-ink"
           >
             Para Morar
-          </Link>{" "}
-          — ou vá direto ao atendimento.
+          </Link>.
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href="/#conversao"
-            className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast transition-colors hover:opacity-90"
-          >
-            Enviar solicitação
-          </Link>
-          <Link
-            href="/#conversao"
-            className="rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand"
-          >
-            Falar agora com especialista
-          </Link>
-        </div>
       </div>
 
       <p className="mt-10 max-w-2xl text-xs text-muted">

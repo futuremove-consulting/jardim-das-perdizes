@@ -37,8 +37,8 @@ export default function GuiaPage({
           {section.intro && (
             <p className="mt-2 max-w-2xl text-ink-soft">{section.intro}</p>
           )}
-          <div className="mt-4 max-w-3xl overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
+          <div className="mt-4 max-w-3xl">
+            <table className="w-full table-fixed border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line text-left text-muted">
                   {section.headers.map((header) => (
@@ -51,11 +51,11 @@ export default function GuiaPage({
               <tbody>
                 {section.rows.map((row) => (
                   <tr key={row.name} className="border-b border-line align-top">
-                    <td className="py-3 pr-4 font-medium text-ink">
+                    <td className="break-words py-3 pr-2 font-medium text-ink sm:pr-4">
                       {row.name}
                     </td>
-                    <td className="py-3 pr-4 text-ink-soft">{row.category}</td>
-                    <td className="py-3 text-ink-soft">{row.source}</td>
+                    <td className="break-words py-3 pr-2 text-ink-soft sm:pr-4">{row.category}</td>
+                    <td className="break-words py-3 text-ink-soft [overflow-wrap:anywhere]">{row.source}</td>
                   </tr>
                 ))}
               </tbody>

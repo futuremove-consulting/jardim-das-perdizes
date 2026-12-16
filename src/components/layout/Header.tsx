@@ -2,10 +2,7 @@ import Link from "next/link";
 import { NAV_MAIN, NAV_SECONDARY } from "@/lib/routes";
 import ActiveLink from "./ActiveLink";
 import ThemeToggle from "./ThemeToggle";
-import WhatsAppCta from "@/components/conversion/WhatsAppCta";
 
-/** Conversion anchor on the home page where the dual CTAs land. */
-const CONVERSION_ANCHOR = "/#conversao";
 
 export default function Header() {
   return (
@@ -17,43 +14,20 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          {/* Dual conversion doors — door 2 is the real WhatsApp, never a link
-              to the form (docs: Duas portas de conversão). */}
-                    <WhatsAppCta className="hidden rounded-full border border-line-strong px-3 py-1.5 text-sm font-medium text-ink hover:border-accent hover:text-accent sm:inline-flex" />
-                    <Link
-            href={CONVERSION_ANCHOR}
-            className="inline-flex rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-contrast hover:opacity-90"
-          >
-            Enviar solicitação
-          </Link>
         </div>
       </div>
 
-      {/* Desktop: main nav */}
-      <nav aria-label="Navegação principal" className="container-page py-2">
-        <ul className="hidden gap-6 text-sm font-medium text-ink lg:flex">
+      <nav aria-label="Navegação principal" className="container-page hidden py-2 lg:block">
+        <ul className="flex gap-6 text-sm font-medium text-ink">
           {NAV_MAIN.map((item) => (
             <li key={item.path}>
               <ActiveLink {...item} className="inline-block py-2" />
             </li>
           ))}
         </ul>
-
-        {/* Mobile: horizontally scrollable chips (CSS only, no JS drawer) */}
-        <ul className="flex gap-2 overflow-x-auto pb-1 text-sm font-medium text-ink lg:hidden">
-          {NAV_MAIN.map((item) => (
-            <li key={item.path} className="shrink-0">
-              <ActiveLink
-                {...item}
-                className="whitespace-nowrap rounded-full border border-line px-3 py-1.5"
-              />
-            </li>
-          ))}
-        </ul>
       </nav>
 
-      {/* Secondary nav */}
-      <nav aria-label="Navegação secundária" className="container-page py-2">
+      <nav aria-label="Navegação secundária" className="container-page hidden py-2 lg:block">
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
           {NAV_SECONDARY.map((item) => (
             <li key={item.path}>
@@ -62,6 +36,21 @@ export default function Header() {
           ))}
         </ul>
       </nav>
+
+      <details className="container-page pb-3 lg:hidden">
+        <summary className="min-h-11 cursor-pointer rounded-md border border-line bg-surface px-3 py-3 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          Menu do site
+        </summary>
+        <nav aria-label="Menu do site" className="mt-2 rounded-md border border-line bg-surface p-2">
+          <ul className="grid grid-cols-2 gap-1 text-sm font-medium text-ink">
+            {[...NAV_MAIN, ...NAV_SECONDARY].map((item) => (
+              <li key={item.path} className="min-w-0">
+                <ActiveLink {...item} closeDisclosure className="flex min-h-11 items-center break-words rounded-md px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand" />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
     </header>
   );
 }

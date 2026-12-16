@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { localBusinessSchema, breadcrumbSchema, crumb } from "@/lib/seo/schemas";
-import JsonLd from "@/components/seo/JsonLd";
-import { isDemo } from "@/lib/config";
+import { localBusinessSchema } from "@/lib/seo/schemas";
 import { CONDOMINIUMS, STATUS_LABELS } from "@/data/condominiums";
-import { getCondoMedia } from "@/data/projectMedia";
-import LeadForm from "@/components/conversion/LeadForm";
-import WhatsAppCta from "@/components/conversion/WhatsAppCta";
 import HeroSection from "@/components/sections/HeroSection";
 import PropertyCard from "@/components/sections/PropertyCard";
 import ContentSection from "@/components/sections/ContentSection";
@@ -18,7 +13,7 @@ import EditorialGrid from "@/components/ui/EditorialGrid";
 export const metadata = buildPageMetadata({
   title: "Jardim das Perdizes Broker — Guia, Dados e Imóveis do Bairro",
   description:
-    "Broker independente especializado no Jardim das Perdizes, em Perdizes (São Paulo). Guias, dados verificados e consultoria para morar, investir, vender ou alugar no bairro.",
+    "Versão de validação do guia editorial sobre o Jardim das Perdizes, em São Paulo.",
   path: "/",
 });
 
@@ -95,12 +90,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: schema }}
       />
-
-      {isDemo() && (
-        <p className="container-page mt-4 inline-block rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-sm text-amber-800">
-          Modo demonstração — conteúdo de exemplo exibido sem banco de dados.
-        </p>
-      )}
 
       <HeroSection
         headline="Jardim das Perdizes
@@ -253,12 +242,9 @@ Guia, dados e imóveis verificados"
         </h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CONDOMINIUMS.map((c) => {
-            const media = getCondoMedia(c.slug);
             return (
               <PropertyCard
                 key={c.slug}
-                image={media?.hero}
-                imageAlt={media?.heroAlt}
                 title={c.name}
                 badge={STATUS_LABELS[c.deliveryStatus]}
                 priceLabel={
@@ -279,33 +265,6 @@ Guia, dados e imóveis verificados"
         </div>
       </section>
 
-      {/* Conversão */}
-      <section id="conversao" className="scroll-mt-8 border-t border-line bg-paper-secondary py-12 md:py-16">
-        <div className="container-page">
-          <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-            Encontrou o que procura?
-          </h2>
-          <p className="mt-3 max-w-2xl text-ink-soft">
-            Envie sua solicitação em 4 passos e receba um retorno direcionado —
-            ou fale agora com um especialista local pelo WhatsApp.
-          </p>
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
-            <LeadForm source={{ page: "/" }} />
-            <div className="rounded-2xl border border-line bg-paper p-6 lg:max-w-xs">
-              <h3 className="text-sm font-semibold text-ink">
-                Prefere falar agora?
-              </h3>
-              <p className="mt-2 text-sm text-ink-soft">
-                Atendimento direto, sem formulário, com mensagem já preenchida
-                conforme o seu objetivo.
-              </p>
-              <div className="mt-4">
-                <WhatsAppCta source={{ page: "/" }} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

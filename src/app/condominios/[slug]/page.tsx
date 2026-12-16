@@ -1,12 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import {
   CONDOMINIUMS,
   getCondominiumBySlug,
 } from "@/data/condominiums";
-import { getCondoMedia } from "@/data/projectMedia";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   apartmentComplexSchema,
@@ -18,11 +16,8 @@ import Badge from "@/components/ui/Badge";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import SectionTable from "@/components/ui/SectionTable";
 import DiscoveryCard from "@/components/discovery/DiscoveryCard";
-import LeadForm from "@/components/conversion/LeadForm";
-import WhatsAppCta from "@/components/conversion/WhatsAppCta";
 import SectionHeading from "@/components/sections/SectionHeading";
 import StatusTimeline from "@/components/sections/StatusTimeline";
-import StickyCtaBar from "@/components/sections/StickyCtaBar";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -42,14 +37,6 @@ export async function generateMetadata({ params }: PageProps) {
     path: `/condominios/${slug}/`,
   });
 }
-
-const CATEGORY_LABELS: Record<string, string> = {
-  "areas-comuns": "Áreas comuns",
-  planta: "Planta",
-  localizacao: "Bairro",
-  hero: "Empreendimento",
-  outros: "Imagem",
-};
 
 /** Facts verified at the neighborhood level (guia do bairro) — not unit claims. */
 const PROXIMITY: Array<{ icon: IconName; label: string }> = [
@@ -95,7 +82,6 @@ export default async function CondominiumPage({ params }: PageProps) {
     condominium.deliveryStatus === "ready-to-move";
   const deliveryLabel = isFinished ? "Entregue" : "Previsão de entrega";
   const verifiedLabel = condominium.verifiedAt.split("-").reverse().join("/");
-  const media = getCondoMedia(condominium.slug);
   const related = CONDOMINIUMS.filter((c) => c.slug !== condominium.slug).slice(0, 3);
 
   const chips: Array<{ icon: IconName; label: string; value: string }> = [
@@ -180,48 +166,17 @@ export default async function CondominiumPage({ params }: PageProps) {
             {chips.map((chip) => (
               <li
                 key={chip.label}
-                className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm"
+                className="flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm"
               >
-                <Icon name={chip.icon} size="sm" className="text-brand" />
-                <span className="text-muted">{chip.label}:</span>
-                <span className="font-semibold text-ink">{chip.value}</span>
+                <Icon name={chip.icon} size="sm" className="shrink-0 text-brand" />
+                <span className="shrink-0 text-muted">{chip.label}:</span>
+                <span className="min-w-0 break-words font-semibold text-ink">{chip.value}</span>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href="#conversao"
-            className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast hover:opacity-90"
-          >
-            Quero mais informações
-          </a>
-          <WhatsAppCta
-            intent="buy-to-live"
-            interest={condominium.name}
-            className="inline-flex rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink hover:border-brand hover:text-brand"
-          />
-        </div>
       </header>
-
-      {/* Hero media with status overlay */}
-      {media && (
-        <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line sm:aspect-[16/8] md:aspect-[16/7]">
-          <Image
-            src={media.hero}
-            alt={media.heroAlt}
-            fill
-            sizes="(max-width: 768px) 100vw, 64rem"
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" aria-hidden="true" />
-          <div className="absolute bottom-4 left-4">
-            <Badge status={condominium.deliveryStatus} />
-          </div>
-        </div>
-      )}
 
       {/* Lifecycle status — reference pattern */}
       <SectionHeading
@@ -234,38 +189,6 @@ export default async function CondominiumPage({ params }: PageProps) {
         deliveryDate={condominium.deliveryDate}
       />
 
-      {/* Gallery — swipeable on mobile, grid on desktop */}
-      {media && media.gallery && media.gallery.length > 0 && (
-        <section aria-labelledby="galeria-heading">
-          <SectionHeading eyebrow="Fotos" title="Galeria de imagens" id="galeria-heading" />
-          <div className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:snap-none lg:overflow-visible">
-            {media.gallery.map((item) => (
-              <figure
-                key={item.src}
-                className="group min-w-[76vw] max-w-[76vw] snap-center overflow-hidden rounded-2xl border border-line sm:min-w-[46vw] sm:max-w-[46vw] lg:min-w-0 lg:max-w-none"
-              >
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 46vw, 76vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between gap-2 bg-surface px-3 py-2 text-xs">
-                  <span className="truncate text-ink-soft">{item.alt}</span>
-                  <span className="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 font-medium text-brand">
-                    {CATEGORY_LABELS[item.category] ?? "Imagem"}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Quadro de áreas — official typologies, table like iApartamentos */}
       {condominium.typologies && condominium.typologies.length > 0 && (
         <section aria-labelledby="tipologias-heading">
@@ -273,7 +196,7 @@ export default async function CondominiumPage({ params }: PageProps) {
             eyebrow="Plantas oficiais"
             title="Quadro de áreas"
             id="tipologias-heading"
-            description="Tipologias exatamente como publicadas pela incorporadora — cada linha com a área oficial. Valores e disponibilidade mediante solicitação."
+            description="Tipologias exatamente como publicadas pela incorporadora — cada linha com a área oficial. "
           />
           <div className="mt-6 max-w-2xl">
             <SectionTable
@@ -400,27 +323,6 @@ export default async function CondominiumPage({ params }: PageProps) {
         <section aria-labelledby="localizacao-heading">
           <SectionHeading eyebrow="Onde fica" title="Localização" id="localizacao-heading" />
           <p className="mt-4 max-w-2xl text-ink">{condominium.address}</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <a
-              href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(condominium.address)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand"
-            >
-              <Icon name="map" size="sm" />
-              Ver no mapa
-            </a>
-            <a
-              href={"https://waze.com/ul?q=" + encodeURIComponent(condominium.address)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand"
-            >
-              <Icon name="compass" size="sm" />
-              Vá com Waze
-            </a>
-          </div>
-
           <div className="mt-6">
             <h3 className="text-base font-semibold text-ink">O que tem por perto — bairro Jardim das Perdizes</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -471,53 +373,10 @@ export default async function CondominiumPage({ params }: PageProps) {
         )}
       </section>
 
-      {/* Conversão — dual doors anchored for the sticky CTA */}
-      <section
-        id="conversao"
-        aria-label="Atendimento"
-        className="mt-14 scroll-mt-28 border-t border-line pt-12 sm:mt-16"
-      >
-        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Interessado no {condominium.name}?
-            </h2>
-            <p className="mt-3 max-w-2xl text-ink-soft">
-              Envie sua solicitação em 4 passos e receba um retorno direcionado —
-              ou fale agora com um especialista local pelo WhatsApp.
-            </p>
-            <div className="mt-6">
-              <LeadForm source={{ page: `/condominios/${condominium.slug}/` }} />
-            </div>
-          </div>
-          <aside className="w-full max-w-xs rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
-            <h3 className="text-base font-semibold text-ink">Prefere falar agora?</h3>
-            <p className="mt-2 text-sm text-ink-soft">
-              Atendimento direto, sem formulário, com mensagem já preenchida
-              sobre o {condominium.name}.
-            </p>
-            <div className="mt-4">
-              <WhatsAppCta
-                intent="buy-to-live"
-                interest={condominium.name}
-                className="inline-flex w-full justify-center rounded-full bg-[#25D36F] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
-              />
-            </div>
-            <a
-              href="#conversao"
-              className="mt-3 inline-flex w-full justify-center rounded-full border border-line-strong px-5 py-3 text-sm font-medium text-ink hover:border-brand hover:text-brand"
-            >
-              Enviar solicitação
-            </a>
-          </aside>
-        </div>
-      </section>
-
       <p className="mt-12 border-t border-line pt-6 text-xs leading-relaxed text-muted">
         Fonte: {condominium.source} · Verificado em {verifiedLabel}
       </p>
 
-      <StickyCtaBar />
     </section>
   );
 }

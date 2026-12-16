@@ -13,7 +13,8 @@ export default function ActiveLink({
   path,
   label,
   className = "",
-}: NavItem & { className?: string }) {
+  closeDisclosure = false,
+}: NavItem & { className?: string; closeDisclosure?: boolean }) {
   const pathname = usePathname();
   // "/" is only active on the exact home page; section hubs match by prefix
   // (e.g. /para-morar/ is active for /para-morar/ and its future children).
@@ -25,6 +26,11 @@ export default function ActiveLink({
   return (
     <Link
       href={path}
+      onClick={closeDisclosure ? (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        const details = event.currentTarget.closest("details");
+        if (details) details.open = false;
+      } : undefined}
       aria-current={isActive ? "page" : undefined}
       className={`${isActive ? "text-brand" : "hover:text-brand"} ${className}`.trim()}
     >

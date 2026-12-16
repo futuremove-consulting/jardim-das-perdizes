@@ -1,6 +1,5 @@
 import Header from "./Header";
 import Footer from "./Footer";
-import FloatingWhatsApp from "@/components/conversion/FloatingWhatsApp";
 
 export default function PageLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,14 +10,15 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
       >
         Pular para o conteúdo
       </a>
+        <p className="border-b border-line bg-paper-secondary px-4 py-2 text-center text-sm font-medium text-ink">
+          Versão de validação interna. Sem atendimento ou coleta de dados.
+        </p>
       <Header />
       <main id="conteudo" tabIndex={-1} className="flex flex-1 flex-col">
         {children}
       </main>
       <Footer />
 
-      {/* Global FAB — sticky WhatsApp door present on every page (reference pattern) */}
-      <FloatingWhatsApp />
     </div>
   );
 }

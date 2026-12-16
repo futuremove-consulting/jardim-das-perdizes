@@ -1,0 +1,11 @@
+/* JDP brand color tokens. No typography overrides. */
+:root {
+  --primary:#a8c840;
+  --primary-foreground:#20291c;
+  --accent:#eef3e3;
+  --accent-foreground:#28351f;
+  --ring:#567128;
+  --input:#868d81;
+  --background:#f6f7f4;
+  --jdp-dark:#20291c;
+}

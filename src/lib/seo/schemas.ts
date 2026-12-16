@@ -10,18 +10,9 @@ import { getRouteLabel } from "@/lib/routes";
 export function localBusinessSchema(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Jardim das Perdizes Broker",
-    description:
-      "Corretor independente e hub de conteúdo especializado no bairro Jardim das Perdizes, em Perdizes (São Paulo).",
+    "@type": "WebSite",
+    name: "Jardim das Perdizes Broker | Validação",
     url: `${siteUrl().replace(/\/+$/, "")}/`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "São Paulo",
-      addressRegion: "SP",
-      addressCountry: "BR",
-    },
-    areaServed: "Jardim das Perdizes, Perdizes, São Paulo",
   };
 }
 

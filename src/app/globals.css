@@ -1,72 +1,48 @@
 @import "tailwindcss";
+@import "./jdp-brand.css";
 
 /* Class-based dark mode: `.dark` on <html> (set by the theme layer). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Semantic tokens: light (default) ----------
-   Aligned with the reference palette (iApartamentos / ZN):
-   luxury deep-blue headers, vermelho de destaque e whitespace limpo.
-   O verde do broker (jardimdasperdizes.com.br) é mantido como accent
-   institucional — toque de identidade sem perder o posicionamento. */
+/* JDP branding: semantic aliases for site roles, with dark presentation. */
 :root {
   color-scheme: light;
-
-  /* Secondary — luxury blue (referência: headers/textos) */
-  --brand: #1d3557;
-  --brand-soft: #e8f0fe;
-  --brand-strong: #0f2140;
+  --brand: var(--ring);
+  --hero-surface: var(--jdp-dark);
+  --brand-soft: var(--accent);
+  --brand-strong: var(--jdp-dark);
   --brand-contrast: #ffffff;
-
-    /* Accent — vermelho de destaque (referência: CTAs primários) */
-  --accent: #e63946;
-  --accent-strong: #c1272d;
-  --accent-contrast: #ffffff;
-
-  /* Institutional — verde do broker (toque de identidade) */
-  --institutional: #14532d;
-  --institutional-strong: #166534;
-
-  /* Neutrals — clean whitespace (referência) */
-  --paper: #ffffff;
-  --paper-secondary: #f8f9fa;
+  --institutional: var(--ring);
+  --institutional-strong: var(--jdp-dark);
+  --paper: var(--background);
+  --paper-secondary: var(--accent);
   --surface: #ffffff;
-  --ink: #1d3557;
-  --ink-soft: #647489;
-  --muted: #94a3b8;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-
-  /* States */
-  --focus-ring: #1d3557;
+  --ink: var(--jdp-dark);
+  --ink-soft: var(--accent-foreground);
+  --muted: #505b47;
+  --line: #dbe0d4;
+  --line-strong: var(--input);
+  --focus-ring: var(--ring);
   --error: #b91c1c;
 }
 
-/* ---------- Semantic tokens: dark ---------- */
 .dark {
   color-scheme: dark;
-
-  --brand: #4fc3f7;
-  --brand-soft: #0c2b5b;
-  --brand-strong: #2196f3;
-  --brand-contrast: #052e16;
-
-    --accent: #ff6b6b;
-  --accent-strong: #cc4b51;
-  --accent-contrast: #0f172a;
-
-  --institutional: #4ade80;
-  --institutional-strong: #22c55e;
-
-  --paper: #0f172a;
-  --paper-secondary: #1e293b;
-  --surface: #273449;
-  --ink: #f8fafc;
-  --ink-soft: #cbd5e1;
-  --muted: #94a3b8;
-  --line: #334159;
-  --line-strong: #475569;
-
-  --focus-ring: #4fc3f7;
+  --brand: var(--primary);
+  --brand-soft: var(--accent-foreground);
+  --brand-strong: var(--accent);
+  --brand-contrast: var(--primary-foreground);
+  --institutional: var(--primary);
+  --institutional-strong: var(--accent);
+  --paper: var(--jdp-dark);
+  --paper-secondary: var(--accent-foreground);
+  --surface: color-mix(in srgb, var(--jdp-dark), var(--background) 8%);
+  --ink: var(--background);
+  --ink-soft: var(--accent);
+  --muted: #bac3ae;
+  --line: #56624e;
+  --line-strong: var(--input);
+  --focus-ring: var(--primary);
   --error: #fca5a5;
 }
 
@@ -82,19 +58,20 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-brand-strong: var(--brand-strong);
-    --color-brand-contrast: var(--brand-contrast);
-    --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-contrast: var(--accent-contrast);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-institutional: var(--institutional);
   --color-institutional-strong: var(--institutional-strong);
   --color-focus-ring: var(--focus-ring);
   --color-error: var(--error);
 
   /* Typography: Inter (headings/display) + Lato (body) — matches references */
-  --font-sans: var(--font-inter);
-  --font-body: var(--font-lato);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
 body {
