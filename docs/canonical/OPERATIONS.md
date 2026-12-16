@@ -114,3 +114,8 @@ Uma falha só é encerrada após:
 - teste de regressão;
 - reexecução idempotente;
 - confirmação de dados e relatório.
+
+
+## Estado do Radar em 16/12/2026
+
+As migrations e o smoke SQL rollback-only estão aplicados/testados. O endpoint e a persistência base existem. Deploy/secrets de produção, coleta real, motor analítico, publisher e E2E real permanecem pendentes. O código marca run succeeded antes do read-after-write; isso é um bloqueio de produção com issue dedicada. Ver [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
