@@ -14,6 +14,8 @@ Use the existing `/mercado-e-dados/` destination. One page serves buyers and ten
 
 Desktop uses two side-by-side operation cards and named condominium cards. Mobile stacks the summary and condo cards, keeps both units visible, and uses accessible controls with keyboard focus and 44 px touch targets. At 320 px, no horizontal scroll for the core content, no overlay obscuring prices, and no reliance on color alone. No ranking or chart without comparable series and explicit scale and period. Static proof is layout only, not a functional accessibility check.
 
+The current Radar remains residential. The Commercial tab (TIME office suites only, no office floors) is an approved presentation design and stays without figures until its own data contract, eligible source, authorization and validation gate are in place. This document does not expand Radar scope or activate commercial collection.
+
 ## Data contract proposed for review
 
 ### Identity, scope and source intake

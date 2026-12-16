@@ -25,16 +25,16 @@ Only fictional IDs and constructed input values appear here. This is an acceptan
 
 ## Expected oracle
 
-| Slice | Unique | n total | n per m² | Median asking total | Median asking per m² |
+| Slice | Unique | n total | n per m² | Median asking total / status | Median asking per m² / status |
 |---|---:|---:|---:|---:|---:|
-| Residential sale | 4 | 4 | 3 | 300000 | 5000 |
-| Residential rent | 3 | 3 | 3 | 2400 | 40 |
-| Commercial sale | 3 | 3 | 3 | 350000 | 8750 |
-| Commercial rent | 1 | 1 | 1 | insufficient | insufficient |
-| D-A residential sale, all areas | 3 | 3 | 2 | 200000 | insufficient |
-| Whole residential sale, `[60,90)` | 2 | 2 | 2 | insufficient | insufficient |
+| Residential sale | 4 | 4 | 3 | 300000 / `available` | 5000 / `available` |
+| Residential rent | 3 | 3 | 3 | 2400 / `available` | 40 / `available` |
+| Commercial sale | 3 | 3 | 3 | 350000 / `available` | 8750 / `available` |
+| Commercial rent | 1 | 1 | 1 | null / `insufficient_sample` | null / `insufficient_sample` |
+| D-A residential sale, all areas | 3 | 3 | 2 | 200000 / `available` | null / `insufficient_sample` |
+| Whole residential sale, `[60,90)` | 2 | 2 | 2 | null / `insufficient_sample` | null / `insufficient_sample` |
 
-The count for sale A must not change if the equivalent duplicate is repeated. A still appears once in rent. B stays in residential nominal totals and out of per-m² and band results. E appears only in `[60,90)`. Do not pool X with residential comparables or use O/U to fill missing sample. If both source coverage and exclusion reasons are verifiable and a supported slice has no match, count may be zero; a failing source cannot create an apparent zero and should not create a new cut.
+For sale A, the winning observation must be A1 / `demo-alpha`, with A2 / `demo-beta` retained in lineage. Repeat with reversed input order; then rename the observation IDs so the beta ID sorts before the alpha ID. The winner must still be the alpha observation, not the first row or the smallest ID. Both inputs keep price 100000; this proves precedence and lineage, not price conflict resolution. The count for sale A must not change if the equivalent duplicate is repeated. A still appears once in rent. B stays in residential nominal totals and out of per-m² and band results. E appears only in `[60,90)`. Do not pool X with residential comparables or use O/U to fill missing sample. If both source coverage and exclusion reasons are verifiable and a supported slice has no match, count may be zero; a failing source cannot create an apparent zero and should not create a new cut.
 
 ## Temporal, reconciliation and display cases
 
@@ -42,6 +42,8 @@ The count for sale A must not change if the equivalent duplicate is repeated. A 
 |---|---|---|
 | Readback equals oracle | Persisted and reread model values and lineage equal the rows above | Cut is eligible for review, not automatically released. |
 | Readback diverges | Mutate one amount or source key after candidate aggregation in a model | No current-pointer change; reject or quarantine the candidate. |
+| Zero with complete coverage | Residential rent, D-A, `[60,90)` on the fixture cut; all required sources are covered successfully and no eligible property matches | `count_unique=0`; both medians are null; `zero_observed_in_covered_scope`. |
+| Same slice, incomplete coverage | Same D-A residential rent `[60,90)` with one required source failing | `unavailable` with null count and medians unless a previously approved and still eligible public revision can be shown as `last_validated` with its original cut date. Never replace missing coverage with zero. The commercial slice with valid independent coverage is unchanged. |
 | Source down | Required source fails for a later residential cut | Keep last compatible validated residential cut and date; with no eligible fallback show `unavailable`. Do not replace commercial independently validated values. |
 | Exact replay | Same key, revision and digest | No new version or presentation freshness change. |
 | Conflicting replay | Same key/revision, different digest | Conflict for review, no overwrite. |
