@@ -94,3 +94,29 @@ O CI reportou sucesso para `pnpm test`, `pnpm lint`, `pnpm build` na branch de f
 - Primeira coleta real não executada.
 
 Status do produto: **infraestrutura de persistência implementada; operação fim a fim pendente**. O plano detalhado está em [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
+
+
+## 8. Auditoria autenticada Vercel e prontidão de produção — 16/12/2026
+
+### Infraestrutura confirmada
+- Projeto Vercel correto localizado na equipe FutureMove: `jardim-das-perdizes`, ID `prj_09d2p886HlZHE5Kd8OhfnNQrt64r`, framework Next.js.
+- Deployment anterior em produção: `dpl_8z5hYEa7fhPytqCnXzadNG4WSjQz`, estado READY, commit `71c62d155a4a99befeab0d4688bc8353bd584bb5`.
+- PR #18 foi mergeado por squash; merge commit `da4bf8d009374a9ac9c2e87421c9c84826d2f1a2`. CI do PR concluiu com sucesso: pnpm install, test, lint e build.
+- Novo deployment de produção disparado para o merge commit: `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7`. Na última leitura permanecia BUILDING; não declarar READY até confirmação.
+- Supabase `ynvsuqudefjgnydcpgdy` permanece ACTIVE_HEALTHY; URL do projeto confirmada.
+- `SUPABASE_URL` configurada no Vercel em Production.
+
+### Bloqueios comprovados
+- `RADAR_INGEST_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` não constam na listagem de variáveis de Production. Valores não foram lidos nem expostos.
+- A service_role key deve ser obtida pelo administrador no Supabase Dashboard/secret manager e inserida como sensitive no Vercel; o conector Supabase disponível não fornece essa chave secreta.
+- Smoke test da rota no deployment recém-criado não foi concluído: deployment ainda BUILDING e o projeto tem SSO protection para todos os deployments exceto custom domains.
+- O projeto Vercel não reporta vínculo Git no objeto do projeto, embora os deployments recentes contenham metadados GitHub do repositório.
+- Não há adaptadores de coleta, normalizador/deduplicador, motor analítico ou publisher implementados; portanto não executar coleta de produção nem inventar dados.
+- A automação semanal não tem integração operacional comprovada com endpoint e publisher.
+
+### Backlog adicionado
+- Epic #19 — E6: configuração segura de produção e smoke tests operacionais.
+- Task #20 — provisionar `RADAR_INGEST_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` com validação segura.
+- Permanecem abertas #7–#17; seguir dependências E1 → E2/E3 → E4 → E5.
+
+**Status:** deploy anterior disponível; novo deployment pós-PR em processamento; URL do Supabase configurada; dois secrets essenciais ausentes; Radar não está pronto para ingestão real.
