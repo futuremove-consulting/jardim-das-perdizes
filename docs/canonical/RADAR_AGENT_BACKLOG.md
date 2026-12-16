@@ -1,0 +1,39 @@
+# Radar — backlog de execução do agente Instinct
+
+**Objetivo:** transformar a implementação base em Radar semanal operacional, auditável e completo.  
+**Repositório:** `futuremove-consulting/jardim-das-perdizes`.
+
+## Instruções mandatórias
+
+1. Ler `AGENTS.md`, `docs/canonical/README.md`, `RADAR_MASTER_SPEC.md`, `ARCHITECTURE.md`, `DATA_MODEL.md`, `MARKET_RADAR.md`, `OPERATIONS.md`, `STATUS_AND_ROADMAP.md`.
+2. Trabalhar em branch por issue, TDD (RED antes de GREEN), pnpm only, PR para main.
+3. Atualizar docs canônicos no mesmo PR.
+4. Não criar projeto Supabase, banco, repo ou rotina semanal paralela.
+5. Não alterar leads nem migrations aplicadas. Alterações de schema apenas aditivas e revisadas.
+6. Não expor secrets. Não gravar fixture em produção.
+7. Captei está adiada: proibido chamar, integrar, testar ou exigir credencial.
+8. VISTA é opcional e apenas inventário próprio após credenciais; EEMOVEL não é fonte de preço sem evidência.
+9. Não burlar CAPTCHA, paywall, robots, bloqueios ou termos de fontes.
+10. Venda e locação permanecem analiticamente independentes.
+11. Não marcar issue concluída sem testes e evidências anexadas.
+
+## Épicos
+
+### E1 — Persistência, contrato e integridade Supabase
+Fechar inconsistências no endpoint e tornar persistência confiável, transacional/idempotente e auditável.
+
+### E2 — Coleta pública e normalização
+Implementar adaptadores autorizados e pipeline de parsing/normalização com cobertura mensurável.
+
+### E3 — Resolução de identidade, deduplicação e revisão
+Implementar matching conservador, identidade de origem e fila de revisão.
+
+### E4 — Motor analítico e relatórios
+Calcular indicadores independentes e snapshots reproduzíveis; gerar relatórios.
+
+### E5 — Orquestração, deploy e operação E2E
+Conectar automação semanal, configurar deploy, publicar artefatos e comprovar primeira rodada real.
+
+## Sequência
+
+E1 deve preceder o tráfego real. E2 e E3 podem avançar em paralelo após o contrato de dados. E4 depende de E2/E3. E5 integra e valida todos os componentes. Os épicos e tarefas executáveis estão registrados como issues GitHub com prefixos [EPIC] e [TASK].
