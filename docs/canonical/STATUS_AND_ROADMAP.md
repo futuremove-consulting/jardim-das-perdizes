@@ -99,3 +99,23 @@ Só marcar **integrado e funcional fim a fim** quando todas as condições forem
 - logs, evidências e commit SHA registrados.
 
 Até cumprir tudo, o status deve permanecer **não validado**.
+
+
+## 6. Atualização de integração — 16/12/2026
+
+A conexão ao projeto Supabase `jardim-das-perdizes` (`ynvsuqudefjgnydcpgdy`) foi confirmada como `ACTIVE_HEALTHY`. O schema Radar foi aplicado e versionado em duas migrations:
+- `market_radar_schema_20261216`
+- `radar_security_indexes_20261216`
+
+Estado verificado no banco:
+- Sete tabelas Radar presentes em `public`, todas com RLS habilitado.
+- Nove condomínios de referência carregados a partir de `src/data/condominiums.ts`.
+- Políticas de acesso explícitas para `service_role`; sem privilégios de leitura para `anon` ou `authenticated`.
+- Índices de busca e chaves estrangeiras presentes.
+- Supabase Database Issues: sem findings warning/critical após a segunda migration.
+
+Teste SQL rollback-only executado com sucesso: gravação e leitura de registros sintéticos de venda e locação, segregação de preços, idempotência de observações, proteção append-only, estado da execução e verificação de RLS. O fixture foi revertido ao final.
+
+O repositório contém cliente server-side de persistência, endpoint autenticado `POST /api/radar/runs`, testes Vitest e workflow CI. O workflow está em execução na branch `feat/radar-supabase-integration`; build/testes ainda dependem do resultado do GitHub Actions.
+
+**Ainda não concluído:** primeira execução com anúncios reais, configuração de `RADAR_INGEST_TOKEN` e variáveis Supabase no ambiente de produção, deploy do endpoint e publicação dos relatórios derivados de dados persistidos. Até essas etapas passarem, o fluxo fim a fim permanece **não validado**.

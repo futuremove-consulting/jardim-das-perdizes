@@ -74,4 +74,4 @@ O contrato completo está em [docs/canonical/DATA_MODEL.md](../docs/canonical/DA
 
 ## Estado operacional
 
-Em 16/12/2026, a estrutura e a automação semanal integrada estão configuradas, mas não há primeira coleta validada nem comprovação de conexão Supabase. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md).
+Em 16/12/2026, o schema Supabase do Radar foi aplicado e auditado no projeto existente; cliente server-side e endpoint autenticado foram adicionados na branch `feat/radar-supabase-integration`. O teste SQL rollback-only de venda/locação passou. A primeira coleta real, CI final, configuração dos secrets no ambiente de produção e publicação de relatórios ainda aguardam validação. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md) e [RADAR_SUPABASE_INTEGRATION.md](../docs/canonical/RADAR_SUPABASE_INTEGRATION.md).
