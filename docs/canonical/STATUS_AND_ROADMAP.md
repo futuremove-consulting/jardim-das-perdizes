@@ -21,105 +21,60 @@
 | Testes | Vitest/CI no PR #1; smoke SQL rollback-only aprovado | E2E com coleta real e deploy ainda pendentes |
 | Deploy Vercel | Documentado | Estado atual não validado |
 
-## 2. Bloqueio imediato — Supabase
+## 2. Estado atual e próximos passos
 
-A integração Supabase não pode ser testada nem garantida sem conexão autorizada ao projeto Supabase. A integração Supabase para ChatGPT foi localizada e sugerida para conexão, mas ainda não está confirmada como conectada.
+A conexão e o schema do Supabase já foram validados. Não há bloqueio de conexão para a camada de persistência. O bloqueio atual é completar o produto operacional e validar produção.
 
-Após a conexão, executar nesta ordem:
-1. Identificar projeto, ambiente e schema ativo.
-2. Inspecionar tabelas, policies, funções e migrations existentes sem modificar dados.
-3. Comparar o estado real com `DATA_MODEL.md`.
-4. Criar migration aditiva e revisada para o Radar; não sobrescrever tabelas de leads.
-5. Aplicar em desenvolvimento/staging.
-6. Executar smoke tests de insert, select, update/upsert, histórico, RLS e idempotência.
-7. Inserir registros sintéticos com `is_test=true` ou namespace de teste inequívoco.
-8. Executar fluxo completo venda + locação e validar read-after-write.
-9. Gerar relatórios a partir dos dados lidos do banco.
-10. Limpar registros de teste e comprovar a limpeza.
-11. Só então declarar integração validada; registrar evidências e IDs de execução sem expor credenciais.
+1. Endurecer API e ciclo de vida do run (issues #7–#9).
+2. Definir fontes públicas permitidas e implementar adaptadores/normalização (issues #10–#11).
+3. Implementar identidade, deduplicação e revisão (issues #12–#13).
+4. Implementar motor analítico, snapshots e publisher (issues #14–#15).
+5. Verificar deploy/secrets, conectar automação e executar E2E/primeira coleta real (issues #16–#17).
 
-## 3. Discrepâncias a resolver
+## 3. Discrepâncias e riscos conhecidos
 
-- README raiz menciona Supabase para leads, mas o `package.json` consultado não inclui `@supabase/supabase-js`. Auditar implementação real e atualizar dependências/documentação.
-- O README principal documenta deploy Vercel e variáveis, mas não foi verificada configuração do projeto na Vercel.
-- A arquitetura anterior do Radar mencionava Supabase como destino futuro; esta documentação passa a definir Supabase como persistência operacional-alvo, condicionado à conexão e migrations.
-- CSVs atuais contêm apenas cabeçalhos. Não são prova de coleta nem de banco integrado.
-- A automação do ChatGPT está configurada, mas sua existência não prova fluxo ponta a ponta.
+- A persistência usa REST/PostgREST via fetch; ausência de `@supabase/supabase-js` é intencional no código atual.
+- O endpoint recebe registros normalizados; não coleta anúncios nem calcula indicadores.
+- O código marca `radar_runs` succeeded antes do read-after-write. Corrigir antes de produção.
+- Read-after-write não reconcilia todos os registros/valores/relacionamentos.
+- Payload não tem validação runtime completa; persistência não é transação de lote.
+- Deploy Vercel e secrets de produção ainda não foram verificados.
+- Automação semanal não tem integração operacional comprovada com endpoint e publisher.
+- Não há adaptadores de coleta, deduplicador, motor de métricas ou publisher GitHub implementados.
 
 ## 4. Roadmap priorizado
 
-### P0 — Conectar e validar Supabase
-- Conectar a integração Supabase no ChatGPT.
-- Identificar projeto e ambiente correto.
-- Inspecionar schema, RLS, funções e credenciais.
-- Aplicar migrations em ambiente seguro.
-- Implementar cliente e repositório server-side no app, se ausentes.
-- Validar gravação, leitura, atualização, histórico e RLS.
-- Registrar evidências e status.
+### P0 — Integridade de persistência
+Issues #7, #8 e #9. Bloqueia tráfego real.
 
-### P1 — Pipeline de dados do Radar
-- Implementar adaptadores de fontes públicas permitidas.
-- Implementar normalização e deduplicação.
-- Implementar fila de revisão de condomínio/tipologia.
-- Implementar snapshots independentes de venda e locação.
-- Implementar read-after-write e idempotência.
-- Conectar a automação semanal ao processo real, em vez de depender de escrita manual/CSV.
+### P1 — Coleta e identidade
+Issues #10, #11, #12 e #13. Fontes permitidas, parsing, proveniência, matching e review.
 
-### P2 — Site e leads
-- Auditar e concluir integração de leads.
-- Testar formulários e persistência.
-- Definir políticas de privacidade, retenção e RLS.
-- Validar Vercel e variáveis por ambiente.
+### P2 — Análise e publicação
+Issues #14 e #15. Métricas independentes e exportações derivadas do banco.
 
-### P3 — VISTA
-- Obter credenciais/tenant quando aprovado.
-- Descobrir campos com `listarcampos`.
-- Importar inventário próprio como carteira separada.
-- Implementar sincronização incremental e reconciliação.
+### P3 — Produção e validação
+Issues #16 e #17. Deploy, secrets, automação e primeira rodada real.
 
-### P4 — Captei (futuro)
-- Manter fora da implementação atual.
-- Retomar somente mediante decisão explícita.
-- Quando aprovada, integrar como fonte de anúncios de terceiros, nunca como inventário canônico.
+### Fora do escopo
+Captei continua adiada. VISTA é futuro e opcional, condicionado a credenciais/conexão. EEMOVEL não é fonte de preço sem evidência.
 
-## 5. Definição de pronto — Supabase + Radar
+## 5. Definição de pronto — Radar ponta a ponta
 
-Só marcar **integrado e funcional fim a fim** quando todas as condições forem evidenciadas:
-- conexão autenticada com o projeto correto;
-- schema/migrations aplicados e versionados;
-- RLS validada com perfis de acesso;
-- teste de escrita e leitura posterior bem-sucedidos;
-- atualização de anúncio preserva observações históricas;
-- reexecução do mesmo lote não duplica dados;
-- venda e locação permanecem segregadas;
-- execução sintética percorre coleta → normalização → persistência → leitura → cálculo → relatórios;
-- os dois relatórios são derivados dos dados persistidos;
-- falha de banco produz status failed/partial, não falso sucesso;
-- limpeza dos dados de teste comprovada;
-- logs, evidências e commit SHA registrados.
+- coleta de fontes autorizadas, com cobertura/erros;
+- normalização e deduplicação testadas;
+- condomínio comprovado ou item em review_queue;
+- persistência Supabase com histórico append-only e idempotência;
+- read-after-write reconciliando anúncios, fontes, observações, snapshots e valores;
+- métricas de venda e locação independentes;
+- relatórios publicados a partir dos dados relidos do banco;
+- execução succeeded apenas após publicação;
+- CI, testes integrados e E2E verdes;
+- deploy e secrets verificados sem expor valores;
+- primeira rodada real controlada com run_id, commit SHA e limitações registradas;
+- documentação canônica atualizada.
 
-Até cumprir tudo, o status deve permanecer **não validado**.
-
-
-## 6. Atualização de integração — 16/12/2026
-
-A conexão ao projeto Supabase `jardim-das-perdizes` (`ynvsuqudefjgnydcpgdy`) foi confirmada como `ACTIVE_HEALTHY`. O schema Radar foi aplicado e versionado em duas migrations:
-- `market_radar_schema_20261216`
-- `radar_security_indexes_20261216`
-
-Estado verificado no banco:
-- Sete tabelas Radar presentes em `public`, todas com RLS habilitado.
-- Nove condomínios de referência carregados a partir de `src/data/condominiums.ts`.
-- Políticas de acesso explícitas para `service_role`; sem privilégios de leitura para `anon` ou `authenticated`.
-- Índices de busca e chaves estrangeiras presentes.
-- Supabase Database Issues: sem findings warning/critical após a segunda migration.
-
-Teste SQL rollback-only executado com sucesso: gravação e leitura de registros sintéticos de venda e locação, segregação de preços, idempotência de observações, proteção append-only, estado da execução e verificação de RLS. O fixture foi revertido ao final.
-
-O repositório contém cliente server-side de persistência, endpoint autenticado `POST /api/radar/runs`, testes Vitest e workflow CI. O workflow está em execução na branch `feat/radar-supabase-integration`; build/testes ainda dependem do resultado do GitHub Actions.
-
-**Ainda não concluído:** primeira execução com anúncios reais, configuração de `RADAR_INGEST_TOKEN` e variáveis Supabase no ambiente de produção, deploy do endpoint e publicação dos relatórios derivados de dados persistidos. Até essas etapas passarem, o fluxo fim a fim permanece **não validado**.
-
+Até cumprir tudo, status do produto permanece **infraestrutura de persistência implementada; fluxo fim a fim não validado**.
 
 ## 7. Atualização após merge e auditoria — 16/12/2026
 
