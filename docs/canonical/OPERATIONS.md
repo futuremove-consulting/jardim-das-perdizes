@@ -132,3 +132,26 @@ As migrations e o smoke SQL rollback-only estão aplicados/testados. O endpoint 
 - SSO protection está habilitado em todos os deployments exceto custom domains. Planejar smoke tests com autenticação apropriada, sem desabilitar proteção global.
 - Nenhum dado sintético foi inserido em produção. Não disparar coleta até validar autenticação, integridade E1, adaptadores E2, dedupe E3, métricas/publicação E4.
 - Backlog: epic #19 e task #20. Seguir também #7–#17.
+
+
+## 9. Evidência operacional atualizada — 16/12/2026
+
+### Vercel / produção
+- Projeto `jardim-das-perdizes`; deployment Production READY: `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7`.
+- `SUPABASE_URL`: configurada em Production.
+- `RADAR_INGEST_TOKEN`: gerado criptograficamente e armazenado como `sensitive` em Production; nunca copiar para logs, issues ou documentação.
+- `SUPABASE_SERVICE_ROLE_KEY`: ausente. Obter no painel Supabase/secret manager autorizado e inserir diretamente no Vercel como `sensitive`; não compartilhar no chat.
+- Após provisionar service_role, disparar novo deployment (env vars só são aplicadas a novos deployments), verificar estado READY e executar smoke tests com SSO/autenticação apropriados.
+- Não desabilitar SSO globalmente nem expor a service_role no cliente.
+
+### Primeira consulta pública — run parcial
+- `run_id=e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`, metodologia `public-web-preflight-v1`, status `partial`.
+- 4 anúncios de venda (ITBI SP) + 5 de locação (ZAP Imóveis).
+- Persistidos e relidos: 9 listings, 9 listing_sources, 9 listing_observations, 4 review_queue.
+- Condomínio associado somente nos 5 casos com evidência explícita; quatro casos sem identificação segura ficaram pendentes de revisão.
+- Medianas de amostra: venda R$ 2,05 mi (n=4); aluguel R$ 9 mil/mês (n=5). Não extrapolar.
+- Nenhum snapshot foi gerado. Área útil/total não foi inferida; semântica de IPTU/área precisa de parser estruturado e validação.
+- Relatório com anúncios e links: `market-radar/preflight/2026-12-16.md`.
+
+### Regra de status
+Este run deve permanecer `partial`: foi uma consulta manual exploratória com cobertura limitada, sem adaptadores automatizados, métricas oficiais, publisher ou E2E da API. Não alterar para `succeeded` retroativamente.
