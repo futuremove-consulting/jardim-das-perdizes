@@ -5,7 +5,8 @@ import {
   getCommercialBySlug,
   type CommercialModality,
 } from "@/data/commercial";
-import { STATUS_LABELS, STATUS_TONES } from "@/data/condominiums";
+import { STATUS_TONES } from "@/data/condominiums";
+import { COMMERCIAL_STATUS_LABELS } from "@/data/commercial";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, crumb } from "@/lib/seo/schemas";
 import JsonLd from "@/components/seo/JsonLd";
@@ -86,7 +87,7 @@ export default async function CommercialPropertyPage({ params }: PageProps) {
         <span
           className={`rounded-full px-3 py-1 text-xs font-medium ${STATUS_TONES[property.deliveryStatus]}`}
         >
-          {STATUS_LABELS[property.deliveryStatus]}
+          {COMMERCIAL_STATUS_LABELS[property.deliveryStatus]}
         </span>
       </div>
       <p className="mt-3 max-w-2xl text-lg leading-8 text-ink-soft">

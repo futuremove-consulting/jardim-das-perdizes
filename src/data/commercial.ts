@@ -26,6 +26,16 @@ export interface CommercialProperty {
   blurb: string;
 }
 
+/**
+ * Badge labels for commercial sheets. Residential wording ("Pronto para morar")
+ * never applies to offices; "Pronto para uso" mirrors the source-sustained
+ * deliveryDate of the delivered commercial product.
+ */
+export const COMMERCIAL_STATUS_LABELS: Record<CommercialProperty["deliveryStatus"], string> = {
+  delivered: "Entregue",
+  "ready-to-move": "Pronto para uso",
+};
+
 export const COMMERCIAL_PROPERTIES: CommercialProperty[] = [
   {
     slug: "time-office-salas",
