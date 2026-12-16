@@ -34,31 +34,56 @@ Calcular indicadores independentes e snapshots reproduzíveis; gerar relatórios
 ### E5 — Orquestração, deploy e operação E2E
 Conectar automação semanal, configurar deploy, publicar artefatos e comprovar primeira rodada real.
 
-## Sequência
-
-E1 deve preceder o tráfego real. E2 e E3 podem avançar em paralelo após o contrato de dados. E4 depende de E2/E3. E5 integra e valida todos os componentes. Os épicos e tarefas executáveis estão registrados como issues GitHub com prefixos [EPIC] e [TASK].
-
-
 ### E6 — Configuração segura de produção e smoke tests operacionais
 Concluir configuração de runtime, acesso protegido, validação da rota e operação segura em produção.
 - Epic: [#19](https://github.com/futuremove-consulting/jardim-das-perdizes/issues/19)
 - Task: [#20 Provisionar RADAR_INGEST_TOKEN e SUPABASE_SERVICE_ROLE_KEY](https://github.com/futuremove-consulting/jardim-das-perdizes/issues/20)
 - Dependências: #16 e #17, coordenadas com o término de E1–E4.
 
-### Auditoria 16/12/2026
-- Vercel project `jardim-das-perdizes` identificado; deployment production anterior READY.
-- PR #18 mergeado; CI verde; novo deploy pós-merge disparado, ainda BUILDING na última leitura.
-- `SUPABASE_URL` configurada em Production.
-- `RADAR_INGEST_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` ausentes; inserir por secret manager seguro, sem revelar valores.
-- Não executar ingestão real antes de E1–E4 e smoke tests autorizados.
+### E7 — Conexão e atribuição do agente Instinct
+- Task: [#23 Registrar e conectar Instinct ao Vercel Board e ao fluxo de execução](https://github.com/futuremove-consulting/jardim-das-perdizes/issues/23)
+- Não considerar a label `executor=instinct` como atribuição efetiva. Atribuição só estará concluída quando o actor Instinct estiver listado, verificado e receber o claim.
 
+## Sequência
 
-### Auditoria e primeira consulta — 16/12/2026 (estado que substitui os registros anteriores)
-- Vercel Production deployment `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` está READY.
-- `SUPABASE_URL` e `RADAR_INGEST_TOKEN` estão configuradas em Production; o token é `sensitive` e seu valor não deve ser recuperado ou divulgado.
-- `SUPABASE_SERVICE_ROLE_KEY` permanece ausente; issue #20 continua aberta. Após inserção segura, redeploy e validar endpoint.
-- Primeira consulta pública exploratória registrada no Supabase: run `e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`, status `partial`, 9 anúncios (4 venda / 5 locação), 9 observações, 4 itens em revisão, 0 snapshots.
-- A consulta utilizou páginas públicas do ITBI SP e ZAP Imóveis; não é adaptador automático nem representa cobertura integral.
+E1 deve preceder o tráfego real. E2 e E3 podem avançar em paralelo após o contrato de dados. E4 depende de E2/E3. E5 integra e valida todos os componentes. E6 é requisito para o endpoint de produção. E7 habilita delegação rastreável ao agente Instinct.
+
+## Auditoria de 16/12/2026 — estado atualizado
+
+### Vercel e Supabase
+- Projeto Vercel: `jardim-das-perdizes`, ID `prj_09d2p886HlZHE5Kd8OhfnNQrt64r`; deployment Production `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` está READY.
+- Projeto Supabase `ynvsuqudefjgnydcpgdy` está `ACTIVE_HEALTHY`.
+- `SUPABASE_URL` e `RADAR_INGEST_TOKEN` constam em Production; token é `sensitive`, não descriptografar nem divulgar.
+- `SUPABASE_SERVICE_ROLE_KEY` está ausente. A conexão Supabase atual fornece somente chaves públicas (anon/publishable), não a chave privilegiada. Não substituir service_role por chave pública.
+- Não disparar novo deployment nem declarar E2E concluído antes da provisão segura da service role key.
+- SSO protection está habilitada para deployments não servidos por custom domains; considerar isso nos smoke tests sem desabilitar proteção global.
+
+### Auditoria do schema e segurança
+- As sete tabelas Radar estão com RLS habilitado; as políticas existentes são restritas a `service_role`.
+- Security Advisor: zero lints. Performance Advisor: quatro índices ainda não utilizados; não remover sem evidência.
+- A tabela `listings` possui `listings_operation_price_check`; a tabela `listing_observations` ainda não possui constraint equivalente para segregar preço de venda e aluguel. Implementar migration aditiva e testes na [issue #9](https://github.com/futuremove-consulting/jardim-das-perdizes/issues/9).
+
+### Primeira consulta pública exploratória
+- Run Supabase `e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`, status `partial`, 9 anúncios (4 venda / 5 locação), 9 observações, 4 itens em revisão, 0 snapshots.
+- Fontes: páginas públicas do ITBI SP e ZAP Imóveis; não é adaptador automático nem representa cobertura integral.
 - Evidências: `market-radar/preflight/2026-12-16.md`.
-- Issues #7–#15 permanecem abertas para implementação técnica; #16–#17 e #20 bloqueiam a operação automática completa.
-- A automação integrada semanal já existe e está ativa; a automação antiga de locação isolada está pausada. Não criar duplicatas.
+
+### Delegação ao Instinct — estado do board
+- Board Vercel: `General`, canal `general`.
+- A lista de atores verificados contém somente o usuário humano `futuremove-consulting`; não há perfil/actor Instinct disponível para atribuição direta.
+- Foram criadas tarefas Vercel Board para os épicos E1–E6, todas com labels `project=jardim-das-perdizes`, `component=radar`, `executor=instinct`:
+  - E1: `msg_de5320f9-ff59-4c06-8281-926c8fc376ce_1` — ready
+  - E2: `msg_861d0f44-3ca6-467d-9db7-d670dfea4d3f_1` — ready
+  - E3: `msg_8e375bbe-cfaa-4c1b-b7d5-ef16b53c6085_1` — ready
+  - E4: `msg_ead8e3eb-769c-4b95-b142-d1230dd05590_1` — ready
+  - E5: `msg_e9df49d9-e81e-4b6a-ac13-099c0f6772cb_1` — blocked por dependências E1–E4
+  - E6: `msg_d12024a1-84c6-4a2d-9f0b-041a4a93fc58_1` — blocked por service_role ausente e actor Instinct não registrado
+  - E7: `msg_1f69129a-bd01-459d-8b6f-3b26b7a5174f_1` — blocked até registro do Instinct
+- As issues técnicas GitHub #2–#20 já existem; a #23 rastreia o registro/conexão do Instinct. Nenhuma tarefa foi atribuída falsamente ao usuário ou a um agente inexistente.
+
+## Próximas ações obrigatórias
+1. Conectar o agente Instinct ao board e atribuir tarefas E1–E6 ao actor verificado.
+2. Provisionar `SUPABASE_SERVICE_ROLE_KEY` diretamente pelo canal seguro Supabase → Vercel Production; nunca enviar em chat/issue/commit.
+3. Executar E1–E4 com testes e PRs.
+4. Depois, redeploy e smoke tests autenticados; conectar a automação semanal existente ao endpoint/publisher e executar E2E real controlado.
+5. Só marcar run `succeeded` após reconciliação read-after-write e publicação completa.
