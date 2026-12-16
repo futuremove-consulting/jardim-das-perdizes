@@ -51,3 +51,14 @@ Concluir configuração de runtime, acesso protegido, validação da rota e oper
 - `SUPABASE_URL` configurada em Production.
 - `RADAR_INGEST_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` ausentes; inserir por secret manager seguro, sem revelar valores.
 - Não executar ingestão real antes de E1–E4 e smoke tests autorizados.
+
+
+### Auditoria e primeira consulta — 16/12/2026 (estado que substitui os registros anteriores)
+- Vercel Production deployment `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` está READY.
+- `SUPABASE_URL` e `RADAR_INGEST_TOKEN` estão configuradas em Production; o token é `sensitive` e seu valor não deve ser recuperado ou divulgado.
+- `SUPABASE_SERVICE_ROLE_KEY` permanece ausente; issue #20 continua aberta. Após inserção segura, redeploy e validar endpoint.
+- Primeira consulta pública exploratória registrada no Supabase: run `e6f30b9a-26e1-4db0-a4b8-75b19e64a65a`, status `partial`, 9 anúncios (4 venda / 5 locação), 9 observações, 4 itens em revisão, 0 snapshots.
+- A consulta utilizou páginas públicas do ITBI SP e ZAP Imóveis; não é adaptador automático nem representa cobertura integral.
+- Evidências: `market-radar/preflight/2026-12-16.md`.
+- Issues #7–#15 permanecem abertas para implementação técnica; #16–#17 e #20 bloqueiam a operação automática completa.
+- A automação integrada semanal já existe e está ativa; a automação antiga de locação isolada está pausada. Não criar duplicatas.
