@@ -129,3 +129,8 @@ Uma rodada só pode ser marcada como concluída quando:
 9. o commit dos artefatos GitHub tiver sido confirmado.
 
 Sem Supabase conectado, a rodada não pode ser classificada como fluxo fim a fim validado.
+
+
+## Implementação confirmada e backlog — 16/12/2026
+
+A persistência Supabase e endpoint autenticado foram mergeados pelo PR #1. O endpoint recebe anúncios/snapshots normalizados; não faz scraping nem cálculo. Não há adaptadores de fontes, deduplicador, motor analítico ou publisher GitHub comprovados. O schema está aplicado no projeto Supabase existente e as sete tabelas foram auditadas com RLS. Consulte [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) para o mapa completo e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md) para épicos/tarefas.
