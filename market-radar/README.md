@@ -2,58 +2,63 @@
 
 ## Arquitetura
 
-O projeto opera como **uma única orquestração semanal**, com **dois módulos analíticos independentes**:
-- **Venda**: preços pedidos, oferta, R$/m² e histórico de venda.
-- **Locação**: aluguel, encargos, custo mensal total, R$/m² e histórico de locação.
+Uma única orquestração semanal e uma camada compartilhada de coleta, normalização, identificação de condomínio e deduplicação. Dois módulos analíticos independentes:
+- **Venda:** preço pedido, oferta, R$/m² e histórico de venda.
+- **Locação:** aluguel, encargos, custo mensal total, R$/m² e histórico de locação.
 
-A coleta, normalização, identificação de condomínio, deduplicação e ingestão são compartilhadas sempre que tecnicamente possível. Análises, amostras, rankings, snapshots e séries históricas permanecem separados por operação. A síntese consolidada compara os mercados sem misturar denominadores.
+A síntese consolidada compara os mercados sem misturar amostras, métricas ou denominadores.
+
+A especificação canônica está em [docs/canonical/MARKET_RADAR.md](../docs/canonical/MARKET_RADAR.md); arquitetura e modelo de dados em [docs/canonical/ARCHITECTURE.md](../docs/canonical/ARCHITECTURE.md) e [docs/canonical/DATA_MODEL.md](../docs/canonical/DATA_MODEL.md).
 
 ## Escopo
 
-Todos os condomínios cadastrados no projeto, todas as metragens, tipologias e configurações, imóveis novos e usados; venda e locação residencial. O cadastro canônico segue `src/data/condominiums.ts` e `docs/apto-condominium-reference.md`.
+Todos os condomínios cadastrados no projeto, todas as metragens, tipologias e configurações, imóveis novos e usados; venda e locação residencial. O cadastro de referência segue `src/data/condominiums.ts` e `docs/apto-condominium-reference.md`.
 
-## Fontes e responsabilidades
+## Fontes e responsabilidades nesta etapa
 
-1. **Captei**: anúncios de terceiros e, conforme disponibilidade da API, anúncios ativos/inativos e histórico.
-2. **VISTA/Loft CRM**: inventário próprio e preços da carteira, identificados separadamente do mercado aberto.
-3. **Portais e imobiliárias**: fontes públicas complementares e auditáveis.
-4. **Supabase**: destino operacional recomendado para dados normalizados, observações, deduplicação e histórico.
-5. **GitHub**: código, documentação, metodologia, snapshots e relatórios versionados; não deve ser o banco transacional definitivo.
-6. **EEMOVEL**: CRM; não é fonte de preço de mercado sem evidência verificável.
+1. **Portais e imobiliárias públicos:** fontes complementares permitidas e auditáveis. Registrar URL individual, fonte, data/hora e atributos comprovados; respeitar termos, robots, controles de acesso e LGPD.
+2. **Inventário próprio:** somente quando fornecido e validado, claramente identificado como carteira própria.
+3. **Supabase:** persistência operacional central pretendida para anúncios, observações, execuções e snapshots. A integração ainda precisa ser conectada e validada.
+4. **GitHub:** código, documentação, migrations, metodologia, snapshots e relatórios versionados; não é banco transacional.
+5. **VISTA/Loft CRM:** integração futura, não considerar ativa sem conexão e autenticação testadas.
+6. **EEMOVEL:** CRM; não é fonte de preço de mercado sem evidência verificável.
+7. **Captei:** explicitamente adiada para etapa futura. Não chamar API, exigir credenciais nem incluí-la como dependência nesta fase.
 
-Credenciais e tokens nunca devem ser commitados. Não afirmar acesso ou sincronização sem teste bem-sucedido.
+Credenciais e tokens nunca devem ser commitados. Não afirmar acesso, sincronização ou cobertura sem teste bem-sucedido.
 
 ## Processo semanal
 
-1. Executar uma única orquestração.
-2. Coletar venda e locação em uma passagem coordenada; reaproveitar conexões e metadados.
+1. Uma única execução coordenada de venda e locação.
+2. Coletar apenas fontes permitidas e disponíveis, sem Captei nesta fase.
 3. Normalizar anúncios e atribuir `operation_type=sale|rent`.
 4. Identificar condomínio com evidência; itens incertos ficam em fila de revisão.
 5. Deduplicar por fonte/ID e sinais cruzados, sem fundir casos ambíguos automaticamente.
-6. Persistir observações cumulativas e alterações; ausência em uma coleta significa “não localizado”, não imóvel vendido/alugado.
-7. Calcular indicadores independentes de venda e locação, sempre com amostra e cobertura.
-8. Atualizar dois relatórios e produzir síntese consolidada.
-9. Criar snapshots datados e registrar limitações/erros.
+6. Persistir observações cumulativas e alterações no Supabase quando conectado; ausência em uma coleta significa “não localizado”, não imóvel vendido/alugado.
+7. Ler de volta e conferir os dados gravados.
+8. Calcular indicadores independentes de venda e locação, sempre com amostra e cobertura.
+9. Atualizar dois relatórios e produzir síntese consolidada.
+10. Criar snapshots datados no GitHub e registrar limitações/erros.
 
-## Modelo lógico de dados
+## Modelo lógico
 
 | Entidade | Finalidade |
 |---|---|
 | `condominiums` | Cadastro canônico dos condomínios |
 | `listings` | Anúncio canônico, incluindo `operation_type` |
-| `listing_observations` | Observação por anúncio e data de coleta |
-| `listing_sources` | Fonte, IDs externos, URLs e evidências |
+| `listing_sources` | Fontes, IDs externos, URLs e evidências |
+| `listing_observations` | Observação imutável por anúncio e execução |
+| `radar_runs` | Execuções, métricas, status e erros |
 | `market_snapshots` | Indicadores agregados por data/operação/segmento |
 | `review_queue` | Anúncios sem identificação confiável ou com conflito |
 
-Segmentar por condomínio, torre quando comprovada, condição (novo/usado/não identificado), tipologia, dormitórios, suítes, vagas e faixas de área útil. Manter preço pedido, preço de carteira e preço fechado em categorias distintas.
+O contrato completo está em [docs/canonical/DATA_MODEL.md](../docs/canonical/DATA_MODEL.md). A documentação do modelo não significa que as tabelas já estejam aplicadas.
 
 ## Persistência e diretórios
 
 - `vendas/`: CSV de contingência, ranking e histórico exclusivo de venda.
 - `locacao/`: CSV de contingência, ranking e histórico exclusivo de locação.
 - `historico/`: snapshots da síntese integrada.
-- Supabase, quando configurado, é a base operacional central; CSVs no GitHub são fallback versionado/exportação, não substituto de banco.
+- Supabase é a base operacional pretendida. CSVs no GitHub são exportações/fallback versionado, não substituto de banco.
 
 ## Regras de qualidade
 
@@ -64,4 +69,9 @@ Segmentar por condomínio, torre quando comprovada, condição (novo/usado/não 
 - Não inferir condomínio apenas pelo bairro.
 - Não preencher dados ausentes por estimativa.
 - Não apresentar estatística de amostra insuficiente sem ressalva.
+- Não marcar fluxo como concluído sem persistência, leitura posterior e geração dos dois relatórios.
 - Cumprir termos das fontes e LGPD.
+
+## Estado operacional
+
+Em 16/12/2026, a estrutura e a automação semanal integrada estão configuradas, mas não há primeira coleta validada nem comprovação de conexão Supabase. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md).
