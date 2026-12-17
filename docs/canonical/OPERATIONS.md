@@ -39,7 +39,7 @@ Regras:
 
 ## 4. Execução semanal
 
-A orquestração única executa:
+O fluxo operacional-alvo da orquestração única deverá executar:
 1. iniciar `radar_runs`;
 2. coletar fontes autorizadas (sem Captei nesta fase);
 3. normalizar e deduplicar;
@@ -49,7 +49,7 @@ A orquestração única executa:
 7. publicar relatórios e snapshots no GitHub;
 8. fechar execução como succeeded, partial ou failed.
 
-O horário é flexível no período da manhã de segunda-feira, fuso `America/Sao_Paulo`. A automação deve evitar disparos concorrentes e usar idempotência por `run_id`.
+Na inspeção da tarefa semanal em 16/12/2026, a configuração observada era segunda-feira às 08:00, no fuso `America/Sao_Paulo`. Esse registro documenta a configuração da tarefa, não comprova que ela tenha executado nesse horário nem que o fluxo ponta a ponta esteja operacional. A rotina semanal foi consolidada, mas sua integração com coleta, persistência, métricas e publicação ainda não foi validada. A automação deverá evitar disparos concorrentes e usar idempotência por `run_id`.
 
 ## 5. Monitoramento
 
@@ -118,23 +118,23 @@ Uma falha só é encerrada após:
 
 ## Estado do Radar em 16/12/2026
 
-As migrations e o smoke SQL rollback-only estão aplicados/testados. O endpoint e a persistência base existem. Deploy/secrets de produção, coleta real, motor analítico, publisher e E2E real permanecem pendentes. O código marca run succeeded antes do read-after-write; isso é um bloqueio de produção com issue dedicada. Ver [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
+As migrations e o smoke SQL rollback-only estão aplicados/testados. O endpoint e a persistência base existem. A URL do Supabase e `RADAR_INGEST_TOKEN` estão configurados em Vercel Production; `SUPABASE_SERVICE_ROLE_KEY` permanece ausente. A rotina semanal foi consolidada, mas coleta automatizada, motor analítico, publisher e E2E real permanecem pendentes. O código ainda marca run `succeeded` antes do read-after-write; isso é bloqueio de produção com issue dedicada. Ver [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
 
 
-## 8. Evidência de produção — 16/12/2026
+## Registro histórico de produção — auditoria inicial de 16/12/2026 (superado pela auditoria operacional abaixo)
 
 - Vercel project: `jardim-das-perdizes` (equipe FutureMove).
 - Deployment production anterior: READY. PR #18 corrigiu build dependente de Google Fonts; merge commit `da4bf8d009374a9ac9c2e87421c9c84826d2f1a2`, CI test/lint/build verde.
-- Novo deployment `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` foi criado para produção; estado observado BUILDING. Reconsultar antes de afirmar conclusão.
-- `SUPABASE_URL` presente no ambiente Production.
-- `RADAR_INGEST_TOKEN` e `SUPABASE_SERVICE_ROLE_KEY` não listados em Production. Provisionar ambos como sensitive/encrypted; nunca enviar pelo chat, commitar ou registrar em logs.
+- O deployment `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7` foi posteriormente confirmado como READY.
+- `SUPABASE_URL` e `RADAR_INGEST_TOKEN` estão configurados em Production; o token é `sensitive`.
+- `SUPABASE_SERVICE_ROLE_KEY` continua ausente. O registro abaixo substitui esta auditoria inicial.
 - Service role deve permanecer exclusivamente server-side. Não usar prefixo `NEXT_PUBLIC_`.
 - SSO protection está habilitado em todos os deployments exceto custom domains. Planejar smoke tests com autenticação apropriada, sem desabilitar proteção global.
 - Nenhum dado sintético foi inserido em produção. Não disparar coleta até validar autenticação, integridade E1, adaptadores E2, dedupe E3, métricas/publicação E4.
 - Backlog: epic #19 e task #20. Seguir também #7–#17.
 
 
-## 9. Evidência operacional atualizada — 16/12/2026
+## Estado operacional consolidado — 16/12/2026
 
 ### Vercel / produção
 - Projeto `jardim-das-perdizes`; deployment Production READY: `dpl_9L6BjeaEM47tkPBGV12pJhPv4mq7`.

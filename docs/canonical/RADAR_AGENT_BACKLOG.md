@@ -70,20 +70,21 @@ E1 deve preceder o tráfego real. E2 e E3 podem avançar em paralelo após o con
 
 ### Delegação ao Instinct — estado do board
 - Board Vercel: `General`, canal `general`.
-- A lista de atores verificados contém somente o usuário humano `futuremove-consulting`; não há perfil/actor Instinct disponível para atribuição direta.
+- Foi comprovada uma atribuição piloto da tarefa E1 ao Instinct. A tarefa permanece no estado `ready`; não há evidência de que o Instinct tenha assumido/feito claim da tarefa no Board.
 - Foram criadas tarefas Vercel Board para os épicos E1–E7, todas com labels `project=jardim-das-perdizes`, `component=radar`, `executor=instinct`:
-  - E1: `msg_de5320f9-ff59-4c06-8281-926c8fc376ce_1` — ready
+  - E1: `msg_de5320f9-ff59-4c06-8281-926c8fc376ce_1` — atribuição piloto ao Instinct comprovada; `ready`, ainda não assumida no Board
   - E2: `msg_861d0f44-3ca6-467d-9db7-d670dfea4d3f_1` — ready
   - E3: `msg_8e375bbe-cfaa-4c1b-b7d5-ef16b53c6085_1` — ready
   - E4: `msg_ead8e3eb-769c-4b95-b142-d1230dd05590_1` — ready
   - E5: `msg_e9df49d9-e81e-4b6a-ac13-099c0f6772cb_1` — blocked por dependências E1–E4
   - E6: `msg_d12024a1-84c6-4a2d-9f0b-041a4a93fc58_1` — blocked por service_role ausente e actor Instinct não registrado
   - E7: `msg_1f69129a-bd01-459d-8b6f-3b26b7a5174f_1` — blocked até registro do Instinct
-- As issues técnicas GitHub #2–#20 já existem; a #23 rastreia o registro/conexão do Instinct. Nenhuma tarefa foi atribuída falsamente ao usuário ou a um agente inexistente.
+  - As labels `executor=instinct` em E2–E7 são apenas metadados e não comprovam atribuição ao agente.
+- As issues técnicas GitHub #2–#20 já existem; a #23 rastreia o registro/conexão do Instinct. A atribuição piloto de E1 não equivale a aceite, claim ou início de execução.
 
 ## Próximas ações obrigatórias
-1. Conectar o agente Instinct ao board e atribuir tarefas E1–E6 ao actor verificado.
+1. Acompanhar a tarefa piloto E1 e confirmar o claim/assunção pelo Instinct no Board; não tratar a atribuição como execução iniciada.
 2. Provisionar `SUPABASE_SERVICE_ROLE_KEY` diretamente pelo canal seguro Supabase → Vercel Production; nunca enviar em chat/issue/commit.
-3. Executar E1–E4 com testes e PRs.
+3. Prosseguir com E1–E4 conforme backlog, sem reimplementar trabalho já concluído e com testes/evidências em PRs.
 4. Depois, redeploy e smoke tests autenticados; conectar a automação semanal existente ao endpoint/publisher e executar E2E real controlado.
 5. Só marcar run `succeeded` após reconciliação read-after-write e publicação completa.
