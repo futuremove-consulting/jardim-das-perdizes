@@ -49,7 +49,7 @@ O fluxo operacional-alvo da orquestração única deverá executar:
 7. publicar relatórios e snapshots no GitHub;
 8. fechar execução como succeeded, partial ou failed.
 
-A rotina existente está configurada para segunda-feira às 08:00 (`America/Sao_Paulo`), mas sua integração ponta a ponta com coleta, persistência, métricas e publicação ainda não foi comprovada. A automação deve evitar disparos concorrentes e usar idempotência por `run_id`.
+Na inspeção da tarefa semanal em 16/12/2026, a configuração observada era segunda-feira às 08:00, no fuso `America/Sao_Paulo`. Esse registro documenta a configuração da tarefa, não comprova que ela tenha executado nesse horário nem que o fluxo ponta a ponta esteja operacional. A rotina semanal foi consolidada, mas sua integração com coleta, persistência, métricas e publicação ainda não foi validada. A automação deverá evitar disparos concorrentes e usar idempotência por `run_id`.
 
 ## 5. Monitoramento
 
@@ -118,7 +118,7 @@ Uma falha só é encerrada após:
 
 ## Estado do Radar em 16/12/2026
 
-As migrations e o smoke SQL rollback-only estão aplicados/testados. O endpoint e a persistência base existem. A URL do Supabase e `RADAR_INGEST_TOKEN` estão configurados em Vercel Production; `SUPABASE_SERVICE_ROLE_KEY` permanece ausente. Coleta automatizada, motor analítico, publisher e E2E real permanecem pendentes. O código ainda marca run `succeeded` antes do read-after-write; isso é bloqueio de produção com issue dedicada. Ver [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
+As migrations e o smoke SQL rollback-only estão aplicados/testados. O endpoint e a persistência base existem. A URL do Supabase e `RADAR_INGEST_TOKEN` estão configurados em Vercel Production; `SUPABASE_SERVICE_ROLE_KEY` permanece ausente. A rotina semanal foi consolidada, mas coleta automatizada, motor analítico, publisher e E2E real permanecem pendentes. O código ainda marca run `succeeded` antes do read-after-write; isso é bloqueio de produção com issue dedicada. Ver [RADAR_MASTER_SPEC.md](./RADAR_MASTER_SPEC.md) e [RADAR_AGENT_BACKLOG.md](./RADAR_AGENT_BACKLOG.md).
 
 
 ## Registro histórico de produção — auditoria inicial de 16/12/2026 (superado pela auditoria operacional abaixo)

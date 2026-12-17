@@ -74,7 +74,7 @@ O contrato completo está em [docs/canonical/DATA_MODEL.md](../docs/canonical/DA
 
 ## Estado operacional
 
-Em 16/12/2026, PR #1 foi merged em main. Schema Supabase aplicado/auditado; sete tabelas com RLS, nove condomínios e smoke test SQL rollback-only aprovados. Persistência REST server-side e endpoint autenticado existem. Ainda pendem adaptadores, normalização, deduplicação, cálculo, deploy/secrets, publisher GitHub e primeira coleta real. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md) e [RADAR_SUPABASE_INTEGRATION.md](../docs/canonical/RADAR_SUPABASE_INTEGRATION.md).
+Em 16/12/2026, PR #1 foi merged em main. Schema Supabase aplicado/auditado; sete tabelas com RLS, nove condomínios e smoke test SQL rollback-only aprovados. Persistência REST server-side e endpoint autenticado existem. A rotina semanal foi consolidada, mas o fluxo ponta a ponta não foi validado. Permanecem pendentes adaptadores, normalização, deduplicação, cálculo, provisionamento de `SUPABASE_SERVICE_ROLE_KEY`, publisher GitHub e primeira coleta automatizada completa. Ver [STATUS_AND_ROADMAP.md](../docs/canonical/STATUS_AND_ROADMAP.md) e [RADAR_SUPABASE_INTEGRATION.md](../docs/canonical/RADAR_SUPABASE_INTEGRATION.md).
 
 
 ## Primeira consulta exploratória — 16/12/2026

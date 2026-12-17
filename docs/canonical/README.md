@@ -28,12 +28,12 @@ Quando código e especificação divergirem, registrar a divergência em STATUS_
 - O repositório contém um site Next.js/TypeScript para o Jardim das Perdizes Broker.
 - O diretório de condomínios possui nove registros em `src/data/condominiums.ts`.
 - Os dois módulos do Radar Imobiliário têm estrutura documental e CSVs vazios com cabeçalhos.
-- A automação do ChatGPT foi consolidada em uma rotina semanal integrada, mantendo relatórios de venda e locação separados.
+- A rotina semanal do Radar foi consolidada, mantendo relatórios de venda e locação separados. A consolidação da rotina não comprova execução nem validação do fluxo ponta a ponta.
 - Captei está deliberadamente fora desta etapa.
 - A integração Radar/Supabase foi mergeada em `main` pelo PR #1 (merge commit `f9a7d562b263aa887ea0f4176bd60ba1a43649c7`).
 - O projeto `jardim-das-perdizes` (`ynvsuqudefjgnydcpgdy`) foi auditado ACTIVE_HEALTHY; duas migrations aplicadas; sete tabelas com RLS; nove condomínios carregados; smoke test SQL rollback-only aprovado.
 - A integração usa REST/PostgREST por `fetch` server-side; não usa `@supabase/supabase-js`.
-- Schema e persistência base estão implementados. Deploy/secrets de produção, coleta real, motor de métricas e publicação de relatórios ainda não foram comprovados.
+- Schema e persistência base estão implementados. `SUPABASE_URL` e `RADAR_INGEST_TOKEN` estão configurados em Vercel Production; `SUPABASE_SERVICE_ROLE_KEY` permanece ausente. Coleta automatizada, motor de métricas e publicação de relatórios ainda não foram comprovados.
 - O Radar completo ponta a ponta permanece **não validado**. GitHub/CSV não substituem o banco transacional.
 
 ## Regra de atualização
